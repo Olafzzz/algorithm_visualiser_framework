@@ -1,6 +1,4 @@
 ## Name
-CS22120/CC22120/CS22220 Group Project XX
-
+CS39440 Major Project olz1
 ## Description
-This is repository for group project XX.
-It is on the main branch.
+This is repository for the Major Project - Algorithm Visualiser Framework 
