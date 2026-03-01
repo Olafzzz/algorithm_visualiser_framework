@@ -1,0 +1,44 @@
+package uk.ac.aber.cs394.olz1.model.implementation;
+
+import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
+import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+
+/**
+ * Class that implements the IEdge interface
+ */
+
+public class Edge implements IEdge {
+    INode source;
+    INode target;
+    double weight;
+
+    /**
+     * Constructor for the edge class
+     * @param source is the source node
+     * @param target is the target node
+     * @param weight is the weight of the edge
+     */
+    Edge(Node source, Node target, double weight){
+        this.source = source;
+        this.target = target;
+        this.weight = weight;
+    }
+
+    @Override
+    public INode getSource(){
+        return this.source;
+    }
+
+    @Override
+    public INode getTarget(){
+        return this.target;
+    }
+
+    public double getWeight(){
+        return this.weight;
+    }
+
+
+
+
+}
