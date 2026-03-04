@@ -1,0 +1,35 @@
+package uk.ac.aber.cs394.olz1.model.implementation;
+
+import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
+import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
+
+/**
+ * Class to store information that is passed on to the controller about the current step that took place.
+ * This contains the type of step from the enum, current node, target node, the edge in between those nodes and a message
+ * that is going to be visualized underneath the graph.
+ */
+public class TraversalStep {
+    public final TypeOfStep type;
+    public final INode current;
+    public final INode target;
+    public final IEdge edge;
+    public final String message;
+
+    /**
+     * Constructor method for the traversal step
+     * Note - not all parameters are always needed therefore sometimes some might be set to null
+     * @param type
+     * @param current
+     * @param target
+     * @param edge
+     * @param message
+     */
+    public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message){
+        this.type = type;
+        this.current = current;
+        this.target = target;
+        this.edge = edge;
+        this.message = message;
+    }
+}

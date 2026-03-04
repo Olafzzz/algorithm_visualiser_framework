@@ -1,0 +1,103 @@
+package uk.ac.aber.cs394.olz1.model.implementation;
+
+import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
+import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
+
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.Queue;
+
+/**
+ * Class that implements the BFS algorithm that traverses the graph.
+ * The unique fields for BFS are a Queue to store the visited nodes,
+ * Iterator that can be used to loop through the collection of nodes,
+ * and a currentNode that stores the node the algorithm is currently at.
+ */
+public class BFSImplementation extends GeneralAlgorithmImplementation{
+    private Queue<INode> queue;
+    private Iterator<INode> neighbouringNodes;
+    private INode currentNode;
+
+    /**
+     * This method is initialized with a graph, a start node and an end node to give information about the graph
+     * that is going to be traversed and at which node the algorithm should start and finish.
+     * This method also makes sure to reset any changes made prior.
+     * @param graph is the graph the algorithm is going to traverse
+     * @param startNode
+     * @param endNode
+     */
+    @Override
+    public void start(IGraph graph, INode startNode, INode endNode){
+        this.graph = graph;
+        this.startNode = startNode;
+        this.endNode = endNode;
+        graph.reset();
+        queue = new LinkedList<>();
+        queue.add(startNode);
+        startNode.setVisited(true);
+        neighbouringNodes = null;
+        hasStarted = false;
+        hasFinished = false;
+
+    }
+
+    /**
+     * Method checks if the algorithm has any more steps or if it has finished
+     * @return true if algorithm has more steps to go through
+     */
+    @Override
+    public boolean hasNextStep() {
+        return !hasFinished && (!queue.isEmpty() || neighbouringNodes != null || !hasStarted);
+    }
+
+    /**
+     * This method represents a singular step of the algorithm and is designed to allow the user to step through the
+     * algorithm step by step.
+     * @return TraversalStep which gives information about the step to the Controller which then can decide what action
+     * to undertake when visualizing the step.
+     */
+    @Override
+    public TraversalStep nextStep() {
+        //Checks if the traversal has started, if not return the step indicating to display the starting message.
+        if(!hasStarted){
+            hasStarted = true;
+            return startingMessage();
+        }
+        /*
+        Checks if the neighboring nodes are empty if so it gets a new node from the queue and checks if it is the goal
+        If not it gets the neighbors of that node and stores them.
+        This is a step which then returns the type visit as we are visiting a new node and getting the neighbors as well
+        as looking at all the possible nodes.
+        */
+        if(neighbouringNodes == null){
+            currentNode = queue.poll();
+            if(currentNode.equals(endNode)){
+                return finishingMessage(currentNode);
+            }
+            neighbouringNodes = graph.getNeighbours(currentNode).iterator();
+
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + "the possible nodes are: " + graph.getNeighbours(currentNode));
+        }
+        /*
+        Checks if there are any neighbors left, if so it makes the nextNode the next neighbor, marks it as visited and
+        adds it to the queue. This returns the information that the edge has been checked and informs which node is
+        added to the queue.
+        */
+        if(neighbouringNodes.hasNext()) {
+          INode nextNode = neighbouringNodes.next();
+          if(!nextNode.isVisited()){
+              nextNode.setVisited(true);
+              queue.add(nextNode);
+
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + "to queue");
+          }
+        }
+        /*
+        If there is no more neighbors for that node set the iterator to null so that nextStep() is called again and
+        it can get a new current node.
+         */
+        neighbouringNodes = null;
+        return nextStep();
+    }
+}

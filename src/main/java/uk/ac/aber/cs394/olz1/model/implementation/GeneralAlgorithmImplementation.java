@@ -1,0 +1,36 @@
+package uk.ac.aber.cs394.olz1.model.implementation;
+
+import uk.ac.aber.cs394.olz1.model.interfaces.IAlgorithm;
+import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
+import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
+
+/**
+ * This is an abstract class that contains all the information and methods that are shared between all 3 algorithms
+ * This removes unnecessary repetition of code and allows specific implementations to extend this class.
+ */
+public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
+    protected INode startNode;
+    protected INode endNode;
+    protected IGraph graph;
+    protected boolean hasStarted;
+    protected boolean hasFinished;
+
+    /**
+     * Starting message for all algorithms is always going to be the same therefore this is a method to identify and
+     * inform about the starting node. Sends information to the controller allowing UI to be updated.
+     * @return TraversalStep with the Start type, the start node and a message.
+     */
+    protected TraversalStep startingMessage(){
+        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId());
+    }
+
+    /**
+     * Starting message for all algorithms is always going to be the same therefore this is a method to identify and
+     * inform about the starting node. Sends information to the controller allowing UI to be updated.
+     * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
+     */
+    protected TraversalStep finishingMessage(INode currentNode){
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Finishing Graph Traversal at Node: " + currentNode.getId());
+    }
+}
