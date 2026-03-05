@@ -32,4 +32,14 @@ public class TraversalStep {
         this.edge = edge;
         this.message = message;
     }
+
+    public TypeOfStep getType(){return this.type;}
+
+    public INode getCurrent(){return this.current;}
+
+    public INode getTarget(){return this.target;}
+
+    public IEdge getEdge(){return this.edge;}
+
+    public String getMessage(){return this.message;}
 }
