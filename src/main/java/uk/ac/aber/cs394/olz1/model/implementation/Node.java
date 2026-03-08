@@ -48,4 +48,9 @@ public class Node implements INode {
         return visited;
     }
 
+    @Override
+    public String toString(){return id;}
+
+
+
 }

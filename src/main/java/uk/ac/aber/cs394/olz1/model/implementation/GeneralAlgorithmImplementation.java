@@ -31,6 +31,6 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
      */
     protected TraversalStep finishingMessage(INode currentNode){
-        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Finishing Graph Traversal at Node: " + currentNode.getId());
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.");
     }
 }

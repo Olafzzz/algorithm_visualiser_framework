@@ -73,11 +73,12 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         if(neighbouringNodes == null){
             currentNode = queue.poll();
             if(currentNode.equals(endNode)){
+                hasFinished = true;
                 return finishingMessage(currentNode);
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + "the possible nodes are: " + graph.getNeighbours(currentNode));
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode));
         }
         /*
         Checks if there are any neighbors left, if so it makes the nextNode the next neighbor, marks it as visited and
@@ -90,7 +91,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               nextNode.setVisited(true);
               queue.add(nextNode);
 
-              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + "to queue");
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.");
           }
         }
         /*

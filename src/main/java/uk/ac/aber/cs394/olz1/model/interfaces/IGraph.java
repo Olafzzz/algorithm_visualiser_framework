@@ -7,7 +7,17 @@ import java.util.Collection;
  */
 
 public interface IGraph {
+    /**
+     * Adds a node onto the graph
+     * @param node
+     */
+    void addNode(INode node);
 
+    /**
+     * Adds an edge into the graph
+     * @param edge
+     */
+    void addEdge(IEdge edge);
     /**
      * Returns all nodes in the graph
      * @return all nodes

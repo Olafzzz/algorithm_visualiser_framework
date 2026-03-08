@@ -21,6 +21,7 @@ public class Graph implements IGraph {
      * The ArrayList is a space where all the edges will be stored for that node
      * @param node that is being added to the hashmap
      */
+    @Override
     public void addNode(INode node){
         adjacencyListGraph.putIfAbsent(node, new ArrayList<>());
     }
@@ -29,6 +30,7 @@ public class Graph implements IGraph {
      * Adds an edge to the hashmap to a corresponding node (the key) by getting the source node of that edge
      * @param edge is the edge to be added to a node
      */
+    @Override
     public void addEdge(IEdge edge){
         adjacencyListGraph.get(edge.getSource()).add(edge);
     }
@@ -51,9 +53,11 @@ public class Graph implements IGraph {
     public Collection<INode> getNeighbours(INode node){
         List<INode> neighbours = new ArrayList<>();
         List<IEdge> edges = adjacencyListGraph.get(node);
-
-        for(IEdge edge: edges){
-            INode neighbour = edge.getTarget();
+        if(edges != null){
+            for(IEdge edge: edges){
+                INode neighbour = edge.getTarget();
+                neighbours.add(neighbour);
+            }
         }
         return neighbours;
     }
