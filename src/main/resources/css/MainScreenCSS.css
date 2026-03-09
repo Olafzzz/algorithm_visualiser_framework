@@ -1,0 +1,46 @@
+/**
+Background
+ */
+.root{
+    -fx-background-color: #9BA4B3 ;
+    -fx-border-color: #000000;
+    -fx-border-width: 2px;
+}
+
+/**
+Boxes
+ */
+.boxes{
+    -fx-background-color: #f2f2f2 ;
+    -fx-border-color: #000000;
+    -fx-border-width: 2px;
+    -fx-padding: 10px;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+/**
+Buttons
+ */
+.button{
+    -fx-background-color: #9BA4B3;
+    -fx-border-color: #000000;
+    -fx-font-size: 11px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px ;
+}
+
+/**
+ Effect on the button when hovering over it
+ */
+.button:hover {
+    -fx-background-color: #44474D;
+}
+
+/**
+Disabling a button effect
+ */
+.button.disabled{
+    -fx-background-color: #C3C6C9''
+}
+

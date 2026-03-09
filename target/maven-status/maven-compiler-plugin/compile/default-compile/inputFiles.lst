@@ -1,8 +1,11 @@
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\controllers\ScreenController.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\MainApp.java
+C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\BFSImplementation.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\Edge.java
+C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\GeneralAlgorithmImplementation.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\Graph.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\Node.java
+C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\implementation\TraversalStep.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\interfaces\IAlgorithm.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\interfaces\IEdge.java
 C:\Users\zajac\IdeaProjects\algorithm_visualiser_framework\src\main\java\uk\ac\aber\cs394\olz1\model\interfaces\IGraph.java
