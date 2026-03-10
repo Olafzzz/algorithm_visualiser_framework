@@ -47,9 +47,40 @@ public interface IGraph {
     IEdge getEdge(INode sourceNode, INode targetNode);
 
     /**
+     * Method that retrieves the node by matching the provided id with a node of the same id
+     * @param id of node that needs to be retrieved
+     * @return INode node with matching  id
+     */
+    INode getNodeById(String id);
+
+    /**
      * Sets all the nodes in the graph to not visited
      */
     void reset();
+
+    /**
+     * Sets the start node for the graph traversal
+     * @param startNode
+     */
+    void setStartNode(INode startNode);
+
+    /**
+     * Sets the end node for the graph traversal
+     * @param endNode
+     */
+    void setEndNode(INode endNode);
+
+    /**
+     * Returns the start node
+     * @return the start node
+     */
+    INode getStartNode();
+
+    /**
+     * Returns the end node
+     * @return the end node
+     */
+    INode getEndNode();
 
 
 }

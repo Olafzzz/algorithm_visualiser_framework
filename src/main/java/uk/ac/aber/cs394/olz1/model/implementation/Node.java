@@ -17,7 +17,7 @@ public class Node implements INode {
      * @param x is the node's x co-ordinate
      * @param y is the node's y co-ordinate
      */
-    Node(String id, double x, double y){
+    public Node(String id, double x, double y){
         this.id = id;
         this.x = x;
         this.y = y;

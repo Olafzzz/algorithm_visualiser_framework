@@ -7,6 +7,7 @@ import org.junit.jupiter.api.TestMethodOrder;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+import uk.ac.aber.cs394.olz1.util.GraphTextLoader;
 
 import java.util.Collection;
 
@@ -24,26 +25,9 @@ public class BFSTest {
      */
     static private IGraph createTestGraph(){
 
-        INode node1 = new Node("A",1,1);
-        INode node2 = new Node("B",2,2);
-        INode node3 = new Node("C",3,3 );
-        INode node4 = new Node("D",5,5 );
-        IEdge edge1 = new Edge(node1,node2,5);
-        IEdge edge2 = new Edge(node2,node3,3);
-        IEdge edge3 = new Edge(node3,node4,3);
-        IEdge edge4 = new Edge(node1,node4,3);
+        GraphTextLoader loader = new GraphTextLoader();
         IGraph graph = new Graph();
-
-        graph.addNode(node1);
-        graph.addNode(node2);
-        graph.addNode(node3);
-        graph.addNode(node4);
-
-        graph.addEdge(edge1);
-        graph.addEdge(edge2);
-        graph.addEdge(edge3);
-        graph.addEdge(edge4);
-
+        graph = loader.LoadGraph("C:/Users/zajac/Desktop/MAJOR PROJECT NOTES/GraphTextFileExample.txt");
         return graph;
     }
 
@@ -55,24 +39,8 @@ public class BFSTest {
     void testBFSTraversal(){
         //Get the test graph and initialise the start and end node to null
         IGraph graph = createTestGraph();
-        INode start = null;
-        INode end = null ;
-
-        //Get start node from graph
-        for(INode node : graph.getNodes()){
-            if(node.getId().equals("A")){
-                start = node;
-                break;
-            }
-        }
-
-        //Get end node from graph
-        for(INode node : graph.getNodes()){
-            if(node.getId().equals("C")){
-                end = node;
-                break;
-            }
-        }
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
 
         //Initialise the bfs
         BFSImplementation bfs = new BFSImplementation();

@@ -18,7 +18,7 @@ public class Edge implements IEdge {
      * @param target is the target node
      * @param weight is the weight of the edge
      */
-    Edge(INode source, INode target, double weight){
+    public Edge(INode source, INode target, double weight){
         this.source = source;
         this.target = target;
         this.weight = weight;

@@ -16,6 +16,11 @@ public class Graph implements IGraph {
      */
     Map<INode, List<IEdge>> adjacencyListGraph = new HashMap<>();
 
+    INode startNode;
+
+    INode endNode;
+
+
     /**
      * Adds a node to the hashmap if the node doesn't exist already
      * The ArrayList is a space where all the edges will be stored for that node
@@ -75,9 +80,35 @@ public class Graph implements IGraph {
     }
 
     @Override
+    public INode getNodeById(String id){
+        for(INode node: adjacencyListGraph.keySet()){
+            if(id.equals(node.getId())){
+                return node;
+            }
+        }
+        return null;
+    }
+
+    @Override
     public void reset(){
         for(INode node: adjacencyListGraph.keySet()){
             node.setVisited((false));
         }
     }
+
+    @Override
+    public void setStartNode(INode startNode){
+        this.startNode = startNode;
+    }
+
+    @Override
+    public void setEndNode(INode endNode){
+        this.endNode = endNode;
+    }
+
+    @Override
+    public INode getStartNode(){return this.startNode;}
+
+    @Override
+    public INode getEndNode(){return this.endNode;}
 }
