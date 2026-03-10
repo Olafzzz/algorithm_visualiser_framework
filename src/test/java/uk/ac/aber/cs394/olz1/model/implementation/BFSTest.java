@@ -31,7 +31,7 @@ public class BFSTest {
         IEdge edge1 = new Edge(node1,node2,5);
         IEdge edge2 = new Edge(node2,node3,3);
         IEdge edge3 = new Edge(node3,node4,3);
-        IEdge edge4 = new Edge(node1,node3,3);
+        IEdge edge4 = new Edge(node1,node4,3);
         IGraph graph = new Graph();
 
         graph.addNode(node1);

@@ -95,6 +95,13 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
           }
         }
         /*
+        If there is no path to explore to reach end node from current node return the fail message
+         */
+        if(queue.isEmpty() && !endNode.isVisited()){
+            hasFinished = true;
+            return failedMessage();
+        }
+        /*
         If there is no more neighbors for that node set the iterator to null so that nextStep() is called again and
         it can get a new current node.
          */
