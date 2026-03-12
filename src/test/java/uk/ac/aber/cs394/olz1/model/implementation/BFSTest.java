@@ -11,8 +11,7 @@ import uk.ac.aber.cs394.olz1.util.GraphTextLoader;
 
 import java.util.Collection;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test for the BFS implementation
@@ -23,11 +22,11 @@ public class BFSTest {
      * Helper function that creates a graph
      * @return graph for bfs to traverse
      */
-    static private IGraph createTestGraph(){
+    static private IGraph createTestGraph(String filepath){
 
         GraphTextLoader loader = new GraphTextLoader();
         IGraph graph = new Graph();
-        graph = loader.LoadGraph("C:/Users/zajac/Desktop/MAJOR PROJECT NOTES/GraphTextFileExample.txt");
+        graph = loader.LoadGraph(filepath);
         return graph;
     }
 
@@ -36,9 +35,9 @@ public class BFSTest {
      */
     @Test
     @Order(0)
-    void testBFSTraversal(){
+    void testBFSTraversalSuccess(){
         //Get the test graph and initialise the start and end node to null
-        IGraph graph = createTestGraph();
+        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/GraphTextFileExample.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
@@ -54,6 +53,25 @@ public class BFSTest {
         assertTrue(end.isVisited());
     }
 
+    /**
+     * Test to check how the search responds to no path between start and end node exists.
+     */
+    @Test
+    @Order(5)
+    void testBFSTraversalFailure(){
+        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/GraphTextFileFailure.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        BFSImplementation bfs = new BFSImplementation();
+        bfs.start(graph, start, end);
+
+        while(bfs.hasNextStep()){
+            TraversalStep step = bfs.nextStep();
+            System.out.println(step.getMessage());
+        }
+        assertFalse(end.isVisited());
+    }
 
 
 }

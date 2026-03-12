@@ -40,6 +40,6 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the FINISH type and a message informing that the node is unreachable.
      */
     protected TraversalStep failedMessage(){
-        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node found");
+        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.");
     }
 }
