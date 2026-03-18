@@ -39,7 +39,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
-
+        System.out.println("Visulisation of bfs started");
     }
 
     /**

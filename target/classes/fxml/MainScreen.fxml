@@ -11,10 +11,10 @@
       <HBox layoutX="12.0" layoutY="6.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="575.0" spacing="10.0" styleClass="boxes" stylesheets="@../css/MainScreenCSS.css">
          <children>
             <ChoiceBox fx:id="algorithmSelectButton" prefWidth="150.0" styleClass="button" />
-            <Button fx:id="startButton" mnemonicParsing="false" text="Start" />
-            <Button fx:id="nextStepButton" mnemonicParsing="false" text="Next Step" />
-            <Button fx:id="loadGraphButton" mnemonicParsing="false" text="Load Graph" />
-            <Button fx:id="quitButton" mnemonicParsing="false" text="Quit" />
+            <Button fx:id="startButton" mnemonicParsing="false" onAction="#startVisualiser" text="Start" />
+            <Button fx:id="nextStepButton" mnemonicParsing="false" onAction="#nextStep" text="Next Step" />
+            <Button fx:id="loadGraphButton" mnemonicParsing="false" onAction="#loadGraph" text="Load Graph" />
+            <Button fx:id="quitButton" mnemonicParsing="false" onAction="#quit" text="Quit" />
          </children></HBox>
       <Pane fx:id="graphPane" layoutX="14.0" layoutY="62.0" prefHeight="237.0" prefWidth="348.0" styleClass="boxes" />
       <Pane layoutX="382.0" layoutY="62.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />

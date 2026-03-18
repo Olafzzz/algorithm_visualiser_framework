@@ -4,7 +4,6 @@ uk\ac\aber\cs394\olz1\model\interfaces\INode.class
 uk\ac\aber\cs394\olz1\model\interfaces\IGraph.class
 uk\ac\aber\cs394\olz1\controllers\ScreenController.class
 uk\ac\aber\cs394\olz1\model\implementation\Node.class
-uk\ac\aber\cs394\olz1\controllers\ScreenController$1.class
 uk\ac\aber\cs394\olz1\MainApp.class
 uk\ac\aber\cs394\olz1\model\implementation\GeneralAlgorithmImplementation.class
 uk\ac\aber\cs394\olz1\model\implementation\BFSImplementation.class
