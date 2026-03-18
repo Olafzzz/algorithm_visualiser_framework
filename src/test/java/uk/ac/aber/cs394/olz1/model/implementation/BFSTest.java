@@ -73,5 +73,22 @@ public class BFSTest {
         assertFalse(end.isVisited());
     }
 
+    @Test
+    @Order(10)
+    void testBFSTraversalShortest(){
+        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/ShortestPath.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        BFSImplementation bfs = new BFSImplementation();
+        bfs.start(graph, start, end);
+
+        while(bfs.hasNextStep()){
+            TraversalStep step = bfs.nextStep();
+            System.out.println(step.getMessage());
+        }
+        assertTrue(end.isVisited());
+    }
+
 
 }

@@ -90,9 +90,10 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
           if(!nextNode.isVisited()){
               nextNode.setVisited(true);
               queue.add(nextNode);
-
               return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.");
           }
+          //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
+          return nextStep();
         }
         /*
         If there is no path to explore to reach end node from current node return the fail message

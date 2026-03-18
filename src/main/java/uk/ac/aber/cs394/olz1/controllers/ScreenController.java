@@ -5,6 +5,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.layout.Pane;
+import javafx.stage.FileChooser;
+import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 
 /**
  * Class that will be used to control the UI items.
@@ -23,9 +25,13 @@ public class ScreenController {
 
     private ObservableList<String> algorithmSelectList = FXCollections.observableArrayList("BFS","DFS","Dijkstra"); //List of all algorithms a user can select
 
+    private IGraph graph;
+
     @FXML
     public void initialize(){
         algorithmSelectButton.setValue("Select Algorithm");
         algorithmSelectButton.setItems(algorithmSelectList);
     }
+
+
 }
