@@ -86,9 +86,11 @@ public class ScreenController {
 
     public void startVisualiser(){
         errorMessage.setX(5);
-        errorMessage.setY(15);
+        errorMessage.setY(25);
+        errorMessage.setStyle("-fx-font-size: 18 arial");
         stepMessage.setX(5);
-        stepMessage.setY(15);
+        stepMessage.setY(25);
+        stepMessage.setStyle("-fx-font-size: 18 arial");
 
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
