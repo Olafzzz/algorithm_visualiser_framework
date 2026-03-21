@@ -23,4 +23,6 @@ public interface IEdge {
      * @return weight of edge
      */
     double getWeight();
+
+
 }

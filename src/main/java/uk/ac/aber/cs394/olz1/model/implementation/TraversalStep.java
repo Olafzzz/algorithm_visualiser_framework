@@ -16,6 +16,7 @@ public class TraversalStep {
     public final IEdge edge;
     public final String message;
 
+
     /**
      * Constructor method for the traversal step
      * Note - not all parameters are always needed therefore sometimes some might be set to null

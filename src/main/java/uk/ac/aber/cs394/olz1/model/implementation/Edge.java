@@ -34,11 +34,10 @@ public class Edge implements IEdge {
         return this.target;
     }
 
+    @Override
     public double getWeight(){
         return this.weight;
     }
-
-
 
 
 }
