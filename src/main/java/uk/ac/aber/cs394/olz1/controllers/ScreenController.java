@@ -78,6 +78,9 @@ public class ScreenController {
 
     private Text finishedPath = new Text();
 
+    private ArrayList<INode> markedNodes = new ArrayList<>();
+    private ArrayList<IEdge> markedEdges = new ArrayList<>();
+
     @FXML
     public void initialize(){
         algorithmSelectButton.setValue("Select Algorithm");
@@ -129,6 +132,15 @@ public class ScreenController {
 
     public void startVisualiser(){
 
+        //Resets any changes made if user wants to run the algorithm through again
+        for(INode node: markedNodes){
+            graphRenderer.unMarkNode(node);
+        }
+        for(IEdge edge: markedEdges){
+            graphRenderer.unMarkEdge(edge);
+        }
+        dataStrucure.setText("");
+        finishedPath.setText("");
 
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
@@ -213,7 +225,7 @@ public class ScreenController {
                     graphRenderer.markCurrentNode(step.getCurrent());
                     previousNode = step.getCurrent();
                 }
-                finalPathRepresentation(step.getPath());
+
 
                 loadGraphButton.setDisable(false);
                 startButton.setDisable(false);
@@ -221,7 +233,7 @@ public class ScreenController {
                 nextStepButton.setDisable(true);
 
                 stepMessage.setText(step.getMessage());
-                System.out.println(step.getPath());
+                finalPathRepresentation(step.getPath());
                 break;
         }
 
@@ -234,11 +246,13 @@ public class ScreenController {
     public void finalPathRepresentation(ArrayList<INode> childParentNodes){
         finishedPath.setText(childParentNodes.reversed().toString());
         for(int i = 0; i < childParentNodes.size(); i++){
+            markedNodes.add(childParentNodes.get(i));
             if(i!=0){
                 graphRenderer.markCurrentNode(childParentNodes.get(i));
             }
             IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
             graphRenderer.markCurrentEdge(currentEdge);
+            markedEdges.add(currentEdge);
         }
     }
 
