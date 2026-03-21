@@ -78,7 +78,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode));
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode), queue.toString());
         }
         /*
         Checks if there are any neighbors left, if so it makes the nextNode the next neighbor, marks it as visited and
@@ -90,7 +90,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
           if(!nextNode.isVisited()){
               nextNode.setVisited(true);
               queue.add(nextNode);
-              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.");
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString());
           }
           //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
           return nextStep();

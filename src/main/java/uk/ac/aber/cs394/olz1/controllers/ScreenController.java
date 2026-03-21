@@ -36,6 +36,10 @@ public class ScreenController {
     @FXML
     private Pane textDisplayPane; //A pane where the steps are displayed in text
     @FXML
+    private Pane dataStrucutrePane;
+    @FXML
+    private Pane finishedPathPane;
+    @FXML
     private ChoiceBox<String> algorithmSelectButton;    //Choice box containing all algorithm choices
     @FXML
     private Button loadGraphButton;
@@ -64,11 +68,48 @@ public class ScreenController {
 
     private Text errorMessage = new Text();
 
+    private Text dataStrucure = new Text();
+
+    private Text typeOfStructure = new Text();
+
+    private Text finishedPathLabel = new Text();
+
+    private Text finishedPath = new Text();
+
     @FXML
     public void initialize(){
         algorithmSelectButton.setValue("Select Algorithm");
         algorithmSelectButton.setItems(algorithmSelectList);
         nextStepButton.setDisable(true);
+
+        finishedPathLabel.setText("Finished Path:");
+        finishedPathLabel.setX(5);
+        finishedPathLabel.setY(20);
+        finishedPathLabel.setStyle("-fx-font-size: 14 arial");
+        finishedPath.setX(5);
+        finishedPath.setY(40);
+        finishedPath.setStyle("-fx-font-size: 14 arial");
+
+        errorMessage.setX(5);
+        errorMessage.setY(25);
+        errorMessage.setStyle("-fx-font-size: 18 arial");
+        stepMessage.setX(5);
+        stepMessage.setY(25);
+        stepMessage.setStyle("-fx-font-size: 18 arial");
+
+        typeOfStructure.setX(5);
+        typeOfStructure.setY(20);
+        typeOfStructure.setStyle("-fx-font-size: 14 arial");
+        dataStrucure.setX(5);
+        dataStrucure.setY(40);
+        dataStrucure.setStyle("-fx-font-size: 14 arial");
+
+        textDisplayPane.getChildren().add(stepMessage);
+        textDisplayPane.getChildren().add(errorMessage);
+        dataStrucutrePane.getChildren().add(typeOfStructure);
+        dataStrucutrePane.getChildren().add(dataStrucure);
+        finishedPathPane.getChildren().add(finishedPathLabel);
+        finishedPathPane.getChildren().add(finishedPath);
     }
 
     public void loadGraph(){
@@ -85,25 +126,18 @@ public class ScreenController {
     }
 
     public void startVisualiser(){
-        errorMessage.setX(5);
-        errorMessage.setY(25);
-        errorMessage.setStyle("-fx-font-size: 18 arial");
-        stepMessage.setX(5);
-        stepMessage.setY(25);
-        stepMessage.setStyle("-fx-font-size: 18 arial");
+
 
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
-            textDisplayPane.getChildren().add(errorMessage);
+
         }
         if(algorithmSelectButton.getValue().equals("Select Algorithm")){
             errorMessage.setText("Please select an algorithm!");
-            textDisplayPane.getChildren().add(errorMessage);
         }
 
-        textDisplayPane.getChildren().remove(errorMessage);
-
-        if(algorithmSelectButton.getValue().equals("BFS")){
+        if(algorithmSelectButton.getValue().equals("BFS") && hasGraphLoaded){
+            textDisplayPane.getChildren().remove(errorMessage);
             stepMessage.setText("BFS visualisation initialised!");
             if(previousNode != null){
                 graphRenderer.unMarkNode(previousNode);
@@ -116,7 +150,6 @@ public class ScreenController {
             algorithmSelectButton.setDisable(true);
             nextStepButton.setDisable(false);
 
-            textDisplayPane.getChildren().add(stepMessage);
         }
     }
 
@@ -124,14 +157,13 @@ public class ScreenController {
         TraversalStep step = bfs.nextStep();
         TypeOfStep stepType = step.getType();
 
+        typeOfStructure.setText("Queue:");
 
         switch(stepType){
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
                 stepMessage.setText(step.getMessage());
                 previousNode = step.getCurrent();
-
-                textDisplayPane.getChildren().add(stepMessage);
                 break;
 
             case TypeOfStep.CHECK_EDGE:
@@ -145,9 +177,9 @@ public class ScreenController {
                 highlightedNode = step.getTarget();
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
+                dataStrucure.setText(step.getDataStructure());
 
                 stepMessage.setText(step.getMessage());
-                textDisplayPane.getChildren().add(stepMessage);
                 break;
 
             case TypeOfStep.VISIT:
@@ -162,8 +194,9 @@ public class ScreenController {
                 graphRenderer.markCurrentNode(step.getCurrent());
                 previousNode = step.getCurrent();
 
+                dataStrucure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
-                textDisplayPane.getChildren().add(stepMessage);
+
                 break;
 
             case TypeOfStep.FINISH:
@@ -185,7 +218,7 @@ public class ScreenController {
                 nextStepButton.setDisable(true);
 
                 stepMessage.setText(step.getMessage());
-                textDisplayPane.getChildren().add(stepMessage);
+
                 break;
         }
 

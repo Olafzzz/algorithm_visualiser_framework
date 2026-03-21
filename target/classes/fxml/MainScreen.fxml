@@ -21,8 +21,8 @@
             <Pane fx:id="graphPane" prefHeight="237.0" prefWidth="348.0" styleClass="boxes" />
          </children>
       </Pane>
-      <Pane layoutX="382.0" layoutY="62.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
-      <Pane layoutX="382.0" layoutY="190.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
+      <Pane fx:id="dataStrucutrePane" layoutX="382.0" layoutY="62.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
+      <Pane fx:id="finishedPathPane" layoutX="382.0" layoutY="190.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
       <Pane fx:id="textDisplayPane" layoutX="14.0" layoutY="309.0" prefHeight="79.0" prefWidth="569.0" styleClass="boxes" />
    </children>
 </AnchorPane>

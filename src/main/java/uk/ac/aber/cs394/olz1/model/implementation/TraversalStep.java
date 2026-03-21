@@ -15,6 +15,7 @@ public class TraversalStep {
     public final INode target;
     public final IEdge edge;
     public final String message;
+    public final String dataStructure;
 
 
     /**
@@ -26,12 +27,13 @@ public class TraversalStep {
      * @param edge
      * @param message
      */
-    public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message){
+    public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message, String dataStructure){
         this.type = type;
         this.current = current;
         this.target = target;
         this.edge = edge;
         this.message = message;
+        this.dataStructure = dataStructure;
     }
 
     public TypeOfStep getType(){return this.type;}
@@ -43,4 +45,6 @@ public class TraversalStep {
     public IEdge getEdge(){return this.edge;}
 
     public String getMessage(){return this.message;}
+
+    public String getDataStructure(){return this.dataStructure;}
 }
