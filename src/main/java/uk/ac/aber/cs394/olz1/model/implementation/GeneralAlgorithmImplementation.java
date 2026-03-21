@@ -5,6 +5,10 @@ import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * This is an abstract class that contains all the information and methods that are shared between all 3 algorithms
  * This removes unnecessary repetition of code and allows specific implementations to extend this class.
@@ -15,6 +19,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
     protected IGraph graph;
     protected boolean hasStarted;
     protected boolean hasFinished;
+    protected Map<INode, INode> childParentMap = new HashMap<>();
 
     /**
      * Starting message for all algorithms is always going to be the same therefore this is a method to identify and
@@ -22,7 +27,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Start type, the start node and a message.
      */
     protected TraversalStep startingMessage(){
-        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId(), null);
+        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId(), null,null);
     }
 
     /**
@@ -31,7 +36,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
      */
     protected TraversalStep finishingMessage(INode currentNode){
-        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", null);
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", null, finalPathOfTraversal(childParentMap));
     }
 
     /**
@@ -40,6 +45,20 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the FINISH type and a message informing that the node is unreachable.
      */
     protected TraversalStep failedMessage(){
-        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.", null);
+        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.", null,null );
+    }
+
+    protected ArrayList<INode> finalPathOfTraversal(Map<INode, INode>childParentMap){
+        ArrayList<INode> path = new ArrayList<>();
+        path.add(endNode);
+        INode currentNode = endNode;
+        if(!childParentMap.isEmpty()){
+            while(currentNode != startNode){
+                INode parent = childParentMap.get(currentNode);
+                path.add(parent);
+                currentNode = parent;
+            }
+        }
+        return path;
     }
 }

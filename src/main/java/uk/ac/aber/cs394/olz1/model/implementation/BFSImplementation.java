@@ -4,9 +4,7 @@ import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 /**
  * Class that implements the BFS algorithm that traverses the graph.
@@ -32,6 +30,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         this.graph = graph;
         this.startNode = startNode;
         this.endNode = endNode;
+        childParentMap = new HashMap<>();
         graph.reset();
         queue = new LinkedList<>();
         queue.add(startNode);
@@ -78,7 +77,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode), queue.toString());
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode), queue.toString(),null);
         }
         /*
         Checks if there are any neighbors left, if so it makes the nextNode the next neighbor, marks it as visited and
@@ -90,7 +89,8 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
           if(!nextNode.isVisited()){
               nextNode.setVisited(true);
               queue.add(nextNode);
-              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString());
+              childParentMap.putIfAbsent(nextNode, currentNode);
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null);
           }
           //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
           return nextStep();
@@ -109,4 +109,8 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         neighbouringNodes = null;
         return nextStep();
     }
+
+
+
+
 }

@@ -10,6 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import uk.ac.aber.cs394.olz1.model.implementation.BFSImplementation;
+import uk.ac.aber.cs394.olz1.model.implementation.Edge;
 import uk.ac.aber.cs394.olz1.model.implementation.Graph;
 import uk.ac.aber.cs394.olz1.model.implementation.TraversalStep;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
@@ -20,6 +21,7 @@ import uk.ac.aber.cs394.olz1.util.GraphRenderer;
 import uk.ac.aber.cs394.olz1.util.GraphTextLoader;
 
 import java.io.File;
+import java.util.ArrayList;
 
 /**
  * Class that will be used to control the UI items.
@@ -211,6 +213,7 @@ public class ScreenController {
                     graphRenderer.markCurrentNode(step.getCurrent());
                     previousNode = step.getCurrent();
                 }
+                finalPathRepresentation(step.getPath());
 
                 loadGraphButton.setDisable(false);
                 startButton.setDisable(false);
@@ -218,7 +221,7 @@ public class ScreenController {
                 nextStepButton.setDisable(true);
 
                 stepMessage.setText(step.getMessage());
-
+                System.out.println(step.getPath());
                 break;
         }
 
@@ -228,6 +231,15 @@ public class ScreenController {
         javafx.application.Platform.exit();
     }
 
-
+    public void finalPathRepresentation(ArrayList<INode> childParentNodes){
+        finishedPath.setText(childParentNodes.reversed().toString());
+        for(int i = 0; i < childParentNodes.size(); i++){
+            if(i!=0){
+                graphRenderer.markCurrentNode(childParentNodes.get(i));
+            }
+            IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
+            graphRenderer.markCurrentEdge(currentEdge);
+        }
+    }
 
 }
