@@ -18,12 +18,12 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
     private INode currentNode;
 
     /**
-     * This method is initialized with a graph, a start node and an end node to give information about the graph
+     * This method is initialised with a graph, a start node and an end node to give information about the graph
      * that is going to be traversed and at which node the algorithm should start and finish.
      * This method also makes sure to reset any changes made prior.
      * @param graph is the graph the algorithm is going to traverse
-     * @param startNode
-     * @param endNode
+     * @param startNode is the start node that has been declared in the graph file
+     * @param endNode is the end node that has been declared in the graph file
      */
     @Override
     public void start(IGraph graph, INode startNode, INode endNode){
@@ -38,7 +38,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
-        System.out.println("Visulisation of bfs started");
+        System.out.println("Visualisation of bfs started");
     }
 
     /**
@@ -54,7 +54,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
      * This method represents a singular step of the algorithm and is designed to allow the user to step through the
      * algorithm step by step.
      * @return TraversalStep which gives information about the step to the Controller which then can decide what action
-     * to undertake when visualizing the step.
+     * to undertake when visualising the step.
      */
     @Override
     public TraversalStep nextStep() {
@@ -64,9 +64,9 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             return startingMessage();
         }
         /*
-        Checks if the neighboring nodes are empty if so it gets a new node from the queue and checks if it is the goal
-        If not it gets the neighbors of that node and stores them.
-        This is a step which then returns the type visit as we are visiting a new node and getting the neighbors as well
+        Checks if the neighbouring nodes are empty if so it gets a new node from the queue and checks if it is the goal
+        If not it gets the neighbours of that node and stores them.
+        This is a step which then returns the type visit as we are visiting a new node and getting the neighbours as well
         as looking at all the possible nodes.
         */
         if(neighbouringNodes == null){
@@ -81,7 +81,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode), queue.toString(),null);
         }
         /*
-        Checks if there are any neighbors left, if so it makes the nextNode the next neighbor, marks it as visited and
+        Checks if there are any neighbours left, if so it makes the nextNode the next neighbour, marks it as visited and
         adds it to the queue. This returns the information that the edge has been checked and informs which node is
         added to the queue.
         */
@@ -104,7 +104,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             return failedMessage();
         }
         /*
-        If there is no more neighbors for that node set the iterator to null so that nextStep() is called again and
+        If there is no more neighbours for that node set the iterator to null so that nextStep() is called again and
         it can get a new current node.
          */
         neighbouringNodes = null;

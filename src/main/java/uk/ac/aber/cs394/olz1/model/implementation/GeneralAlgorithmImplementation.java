@@ -49,6 +49,13 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
         return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.", null,null );
     }
 
+    /**
+     * This function takes a map of nodes as keys and their parent nodes as values, this is then used to backtrack
+     * by starting with end node and get the parent of that node until the start node is reached, all of those nodes
+     * are added to an arraylist forming a path from the end node to the start node that is then returned.
+     * @param childParentMap is the map of children as key and parents as values.
+     * @return path is the arraylist containing the path from end node to start node.
+     */
     protected ArrayList<INode> finalPathOfTraversal(Map<INode, INode>childParentMap){
         ArrayList<INode> path = new ArrayList<>();
         path.add(endNode);

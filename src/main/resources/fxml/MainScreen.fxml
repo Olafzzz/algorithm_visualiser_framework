@@ -6,9 +6,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 
-<AnchorPane nodeOrientation="LEFT_TO_RIGHT" prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@../css/MainScreenCSS.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.ac.aber.cs394.olz1.controllers.ScreenController">
+<AnchorPane nodeOrientation="LEFT_TO_RIGHT" prefHeight="547.0" prefWidth="743.0" styleClass="root" stylesheets="@../css/MainScreenCSS.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.ac.aber.cs394.olz1.controllers.ScreenController">
    <children>
-      <HBox layoutX="12.0" layoutY="6.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="575.0" spacing="10.0" styleClass="boxes" stylesheets="@../css/MainScreenCSS.css">
+      <HBox layoutX="12.0" layoutY="6.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="712.0" spacing="10.0" styleClass="boxes" stylesheets="@../css/MainScreenCSS.css">
          <children>
             <ChoiceBox fx:id="algorithmSelectButton" prefWidth="150.0" styleClass="button" />
             <Button fx:id="startButton" mnemonicParsing="false" onAction="#startVisualiser" text="Start" />
@@ -16,13 +16,9 @@
             <Button fx:id="loadGraphButton" mnemonicParsing="false" onAction="#loadGraph" text="Load Graph" />
             <Button fx:id="quitButton" mnemonicParsing="false" onAction="#quit" text="Quit" />
          </children></HBox>
-      <Pane fx:id="textPane" layoutX="21.0" layoutY="62.0" prefHeight="237.0" prefWidth="348.0" styleClass="boxes">
-         <children>
-            <Pane fx:id="graphPane" prefHeight="237.0" prefWidth="348.0" styleClass="boxes" />
-         </children>
-      </Pane>
-      <Pane fx:id="dataStrucutrePane" layoutX="382.0" layoutY="62.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
-      <Pane fx:id="finishedPathPane" layoutX="382.0" layoutY="190.0" prefHeight="109.0" prefWidth="202.0" styleClass="boxes" />
-      <Pane fx:id="textDisplayPane" layoutX="14.0" layoutY="309.0" prefHeight="79.0" prefWidth="569.0" styleClass="boxes" />
+      <Pane fx:id="graphPane" layoutX="12.0" layoutY="62.0" prefHeight="360.0" prefWidth="467.0" styleClass="boxes" />
+      <Pane fx:id="dataStrucutrePane" layoutX="491.0" layoutY="62.0" prefHeight="162.0" prefWidth="234.0" styleClass="boxes" />
+      <Pane fx:id="finishedPathPane" layoutX="491.0" layoutY="260.0" prefHeight="162.0" prefWidth="234.0" styleClass="boxes" />
+      <Pane fx:id="textDisplayPane" layoutX="12.0" layoutY="431.0" prefHeight="102.0" prefWidth="718.0" styleClass="boxes" />
    </children>
 </AnchorPane>

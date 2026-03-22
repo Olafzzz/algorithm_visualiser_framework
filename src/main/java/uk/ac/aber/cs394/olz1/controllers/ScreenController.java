@@ -6,11 +6,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import uk.ac.aber.cs394.olz1.model.implementation.BFSImplementation;
-import uk.ac.aber.cs394.olz1.model.implementation.Edge;
 import uk.ac.aber.cs394.olz1.model.implementation.Graph;
 import uk.ac.aber.cs394.olz1.model.implementation.TraversalStep;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
@@ -33,8 +31,6 @@ import java.util.ArrayList;
 public class ScreenController {
     @FXML
     private Pane graphPane; //A pane for the graph traversal visualisation
-    @FXML
-    private Pane textPane; //A pane for the node id text and weight text
     @FXML
     private Pane textDisplayPane; //A pane where the steps are displayed in text
     @FXML
@@ -70,7 +66,7 @@ public class ScreenController {
 
     private Text errorMessage = new Text();
 
-    private Text dataStrucure = new Text();
+    private Text dataStructure = new Text();
 
     private Text typeOfStructure = new Text();
 
@@ -105,14 +101,14 @@ public class ScreenController {
         typeOfStructure.setX(5);
         typeOfStructure.setY(20);
         typeOfStructure.setStyle("-fx-font-size: 14 arial");
-        dataStrucure.setX(5);
-        dataStrucure.setY(40);
-        dataStrucure.setStyle("-fx-font-size: 14 arial");
+        dataStructure.setX(5);
+        dataStructure.setY(40);
+        dataStructure.setStyle("-fx-font-size: 14 arial");
 
         textDisplayPane.getChildren().add(stepMessage);
         textDisplayPane.getChildren().add(errorMessage);
         dataStrucutrePane.getChildren().add(typeOfStructure);
-        dataStrucutrePane.getChildren().add(dataStrucure);
+        dataStrucutrePane.getChildren().add(dataStructure);
         finishedPathPane.getChildren().add(finishedPathLabel);
         finishedPathPane.getChildren().add(finishedPath);
     }
@@ -124,7 +120,7 @@ public class ScreenController {
         File graphFile = fileChooser.showOpenDialog(null);
         if(graphFile != null){
             graph = graphLoader.LoadGraph(graphFile.getAbsolutePath());
-            graphRenderer.renderGraph(graphPane, graph, textPane);
+            graphRenderer.renderGraph(graphPane, graph);
             hasGraphLoaded = true;
 
         }
@@ -139,7 +135,7 @@ public class ScreenController {
         for(IEdge edge: markedEdges){
             graphRenderer.unMarkEdge(edge);
         }
-        dataStrucure.setText("");
+        dataStructure.setText("");
         finishedPath.setText("");
 
         if(!hasGraphLoaded){
@@ -191,7 +187,7 @@ public class ScreenController {
                 highlightedNode = step.getTarget();
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
-                dataStrucure.setText(step.getDataStructure());
+                dataStructure.setText(step.getDataStructure());
 
                 stepMessage.setText(step.getMessage());
                 break;
@@ -208,7 +204,7 @@ public class ScreenController {
                 graphRenderer.markCurrentNode(step.getCurrent());
                 previousNode = step.getCurrent();
 
-                dataStrucure.setText(step.getDataStructure());
+                dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
 
                 break;
@@ -232,7 +228,7 @@ public class ScreenController {
                 algorithmSelectButton.setDisable(false);
                 nextStepButton.setDisable(true);
 
-                dataStrucure.setText(step.getDataStructure());
+                dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
                 finalPathRepresentation(step.getPath());
                 break;

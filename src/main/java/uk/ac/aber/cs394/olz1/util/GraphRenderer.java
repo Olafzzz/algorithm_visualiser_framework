@@ -2,12 +2,10 @@ package uk.ac.aber.cs394.olz1.util;
 
 
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.text.Text;
-import uk.ac.aber.cs394.olz1.model.implementation.Graph;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
@@ -18,14 +16,13 @@ import java.util.List;
 import java.util.Map;
 
 public class GraphRenderer {
-    IGraph graph = new Graph();
     List<INode> nodes;
     List<IEdge> edges;
     Map<IEdge, Line> edgeLines = new HashMap<>();
     Map<INode, Circle> nodeCircles = new HashMap<>();
 
 
-    public void renderGraph(Pane graphPane, IGraph graph, Pane textPane){
+    public void renderGraph(Pane graphPane, IGraph graph){
         graphPane.getChildren().clear();
         nodes = new ArrayList<>(graph.getNodes());
         edges = new ArrayList<>(graph.getEdges());

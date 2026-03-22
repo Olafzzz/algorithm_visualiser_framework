@@ -24,12 +24,15 @@ public class TraversalStep {
     /**
      * Constructor method for the traversal step
      * Note - not all parameters are always needed therefore sometimes some might be set to null
-     * @param type
-     * @param current
-     * @param target
-     * @param edge
-     * @param message
-     */
+     * @param type is the type of step from the enum, this lets the ScreenController know what to do with the visualisation.
+     * @param current is the current node.
+     * @param target is the target node.
+     * @param edge is the edge between current and target node.
+     * @param message is the message that describes the step.
+     * @param dataStructure is the data structure snapshot at a given step achieved by getting a datastrucutre.toString() in the algorithm implementation.
+     * @param path is an arraylist that has all the parent nodes to the end node in order from end node to parent node.
+     **/
+
     public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message, String dataStructure, ArrayList<INode> path){
         this.type = type;
         this.current = current;
