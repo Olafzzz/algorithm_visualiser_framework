@@ -72,6 +72,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         if(neighbouringNodes == null){
             currentNode = queue.poll();
             if(currentNode.equals(endNode)){
+                dataStrucutreVisualisation = queue.toString();
                 hasFinished = true;
                 return finishingMessage(currentNode);
             }

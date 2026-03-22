@@ -20,6 +20,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
     protected boolean hasStarted;
     protected boolean hasFinished;
     protected Map<INode, INode> childParentMap = new HashMap<>();
+    protected String dataStrucutreVisualisation;
 
     /**
      * Starting message for all algorithms is always going to be the same therefore this is a method to identify and
@@ -36,7 +37,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
      */
     protected TraversalStep finishingMessage(INode currentNode){
-        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", null, finalPathOfTraversal(childParentMap));
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStrucutreVisualisation, finalPathOfTraversal(childParentMap));
     }
 
     /**

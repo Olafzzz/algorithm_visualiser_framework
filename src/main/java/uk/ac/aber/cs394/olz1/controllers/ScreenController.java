@@ -232,6 +232,7 @@ public class ScreenController {
                 algorithmSelectButton.setDisable(false);
                 nextStepButton.setDisable(true);
 
+                dataStrucure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
                 finalPathRepresentation(step.getPath());
                 break;
