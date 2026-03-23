@@ -1,0 +1,21 @@
+#Nodes(Node, X co-ordinate, Y co-ordinate) 
+A 100 100 
+B 200 100 
+C 150 200
+D 50 200
+E 25 25
+F 75 150	
+G 220 200
+#Edges(Outgoing Node, Target Node, Weight) 
+A B 2 
+B D 1
+D C 1 
+A E 4 
+E F 2
+F G 1 
+A C 1
+C G 2  
+#Start Node 
+A
+#Goal Node 
+G
