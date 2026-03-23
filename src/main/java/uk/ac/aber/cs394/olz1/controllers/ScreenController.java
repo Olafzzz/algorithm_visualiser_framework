@@ -74,6 +74,8 @@ public class ScreenController {
 
     private Text finishedPath = new Text();
 
+    private File graphFile;
+
     private ArrayList<INode> markedNodes = new ArrayList<>();
     private ArrayList<IEdge> markedEdges = new ArrayList<>();
 
@@ -114,15 +116,26 @@ public class ScreenController {
     }
 
     public void loadGraph(){
+        if(graphFile!=null){
+            graphFile = null;
+            graph = null;
+            hasGraphLoaded = false;
+            stepMessage.setText("");
+            graphPane.getChildren().clear();
+        }
         GraphTextLoader graphLoader = new GraphTextLoader();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Graph text file");
-        File graphFile = fileChooser.showOpenDialog(null);
+        graphFile = fileChooser.showOpenDialog(null);
         if(graphFile != null){
             graph = graphLoader.LoadGraph(graphFile.getAbsolutePath());
-            graphRenderer.renderGraph(graphPane, graph);
-            hasGraphLoaded = true;
-
+            if(graph.getErrorMessage()!=null){
+                errorMessage.setText(graph.getErrorMessage());
+            }
+            else{
+                graphRenderer.renderGraph(graphPane, graph);
+                hasGraphLoaded = true;
+            }
         }
     }
 
@@ -140,14 +153,16 @@ public class ScreenController {
 
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
+            return;
 
         }
         if(algorithmSelectButton.getValue().equals("Select Algorithm")){
             errorMessage.setText("Please select an algorithm!");
+            return;
         }
 
         if(algorithmSelectButton.getValue().equals("BFS") && hasGraphLoaded){
-            textDisplayPane.getChildren().remove(errorMessage);
+            errorMessage.setText("");
             stepMessage.setText("BFS visualisation initialised!");
             if(previousNode != null){
                 graphRenderer.unMarkNode(previousNode);
@@ -230,7 +245,9 @@ public class ScreenController {
 
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
-                finalPathRepresentation(step.getPath());
+                if(step.getCurrent() != null){
+                    finalPathRepresentation(step.getPath());
+                }
                 break;
         }
 
