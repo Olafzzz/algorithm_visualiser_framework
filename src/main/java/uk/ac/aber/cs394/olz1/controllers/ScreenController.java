@@ -135,6 +135,7 @@ public class ScreenController {
             else{
                 graphRenderer.renderGraph(graphPane, graph);
                 hasGraphLoaded = true;
+                errorMessage.setText("");
             }
         }
     }
