@@ -20,7 +20,7 @@ public class Graph implements IGraph {
 
     INode endNode;
 
-
+    String errorMessage;
     /**
      * Adds a node to the hashmap if the node doesn't exist already
      * The ArrayList is a space where all the edges will be stored for that node
@@ -111,4 +111,10 @@ public class Graph implements IGraph {
 
     @Override
     public INode getEndNode(){return this.endNode;}
+
+    @Override
+    public void setErrorMessage(String errorMessage){this.errorMessage = errorMessage;}
+
+    @Override
+    public String getErrorMessage(){return this.errorMessage;}
 }

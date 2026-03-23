@@ -247,9 +247,11 @@ public class ScreenController {
             if(i!=0){
                 graphRenderer.markCurrentNode(childParentNodes.get(i));
             }
-            IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
-            graphRenderer.markCurrentEdge(currentEdge);
-            markedEdges.add(currentEdge);
+            if(childParentNodes.get(i) != graph.getStartNode()){
+                IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
+                graphRenderer.markCurrentEdge(currentEdge);
+                markedEdges.add(currentEdge);
+            }
         }
     }
 

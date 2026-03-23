@@ -82,5 +82,10 @@ public interface IGraph {
      */
     INode getEndNode();
 
+    void setErrorMessage(String errorMessage);
+
+    String getErrorMessage();
+
+
 
 }
