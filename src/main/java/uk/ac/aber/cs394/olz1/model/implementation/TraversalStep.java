@@ -9,7 +9,7 @@ import java.util.ArrayList;
 /**
  * Class to store information that is passed on to the controller about the current step that took place.
  * This contains the type of step from the enum, current node, target node, the edge in between those nodes and a message
- * that is going to be visualized underneath the graph.
+ * that is going to be visualised underneath the graph.
  */
 public class TraversalStep {
     public final TypeOfStep type;
