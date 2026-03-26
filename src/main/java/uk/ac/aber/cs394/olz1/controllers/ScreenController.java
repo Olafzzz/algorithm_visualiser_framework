@@ -76,6 +76,12 @@ public class ScreenController {
 
     private File graphFile;
 
+    private TraversalStep step;
+
+    private String selectedAlgorithm;
+
+    private TypeOfStep stepType;
+
     private ArrayList<INode> markedNodes = new ArrayList<>();
     private ArrayList<IEdge> markedEdges = new ArrayList<>();
 
@@ -154,37 +160,57 @@ public class ScreenController {
 
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
-            return;
 
         }
-        if(algorithmSelectButton.getValue().equals("Select Algorithm")){
-            errorMessage.setText("Please select an algorithm!");
-            return;
-        }
-
-        if(algorithmSelectButton.getValue().equals("BFS") && hasGraphLoaded){
+        else{
             errorMessage.setText("");
-            stepMessage.setText("BFS visualisation initialised!");
-            if(previousNode != null){
-                graphRenderer.unMarkNode(previousNode);
+            switch(algorithmSelectButton.getValue()){
+                case "BFS":
+                    selectedAlgorithm = "BFS";
+                    typeOfStructure.setText("Queue:");
+                    stepMessage.setText("BFS visualisation initialised!");
+                    bfs.start(graph,graph.getStartNode(),graph.getEndNode());
+                    if(previousNode != null){
+                        graphRenderer.unMarkNode(previousNode);
+                    }
+                    loadGraphButton.setDisable(true);
+                    startButton.setDisable(true);
+                    algorithmSelectButton.setDisable(true);
+                    nextStepButton.setDisable(false);
+                    break;
+
+                case "DFS" :
+                    selectedAlgorithm = "DFS";
+                    typeOfStructure.setText("Stack:");
+                    stepMessage.setText("DFS visualisation initialised!");
+                    break;
+
+                case "Dijkstra":
+                    selectedAlgorithm = "Dijkstra";
+                    typeOfStructure.setText("Priority Queue:");
+                    stepMessage.setText("Dijkstra visualisation initialised!");
+                    break;
+
+                case "Select Algorithm":
+                    errorMessage.setText("Please select an algorithm!");
+                    break;
             }
 
-            bfs.start(graph,graph.getStartNode(),graph.getEndNode());
-
-            loadGraphButton.setDisable(true);
-            startButton.setDisable(true);
-            algorithmSelectButton.setDisable(true);
-            nextStepButton.setDisable(false);
 
         }
     }
 
     public void nextStep(){
-        TraversalStep step = bfs.nextStep();
-        TypeOfStep stepType = step.getType();
-
-        typeOfStructure.setText("Queue:");
-
+        switch(selectedAlgorithm){
+            case "BFS":
+                step = bfs.nextStep();
+                stepType = step.getType();
+                break;
+            case "DFS":
+                break;
+            case "Dijkstra":
+                break;
+        }
         switch(stepType){
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
