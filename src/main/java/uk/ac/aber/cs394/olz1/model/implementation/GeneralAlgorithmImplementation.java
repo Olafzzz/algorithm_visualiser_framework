@@ -7,6 +7,7 @@ import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 
 /**
@@ -21,6 +22,8 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
     protected boolean hasFinished;
     protected Map<INode, INode> childParentMap = new HashMap<>();
     protected String dataStructureVisualisation;
+    protected Iterator<INode> neighbouringNodes;
+    protected INode currentNode;
 
     /**
      * Starting message for all algorithms is always going to be the same therefore this is a method to identify and
@@ -28,7 +31,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Start type, the start node and a message.
      */
     protected TraversalStep startingMessage(){
-        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId(), null,null);
+        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId() + ". Target is: " + endNode, null,null);
     }
 
     /**

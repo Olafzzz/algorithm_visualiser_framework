@@ -9,6 +9,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import uk.ac.aber.cs394.olz1.model.implementation.BFSImplementation;
+import uk.ac.aber.cs394.olz1.model.implementation.DFSImplementation;
 import uk.ac.aber.cs394.olz1.model.implementation.Graph;
 import uk.ac.aber.cs394.olz1.model.implementation.TraversalStep;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
@@ -51,6 +52,8 @@ public class ScreenController {
     private IGraph graph = new Graph();
 
     private BFSImplementation bfs = new BFSImplementation();
+
+    private DFSImplementation dfs = new DFSImplementation();
 
     private boolean hasGraphLoaded = false;
 
@@ -183,6 +186,14 @@ public class ScreenController {
                     selectedAlgorithm = "DFS";
                     typeOfStructure.setText("Stack:");
                     stepMessage.setText("DFS visualisation initialised!");
+                    dfs.start(graph,graph.getStartNode(),graph.getEndNode());
+                    if(previousNode != null){
+                        graphRenderer.unMarkNode(previousNode);
+                    }
+                    loadGraphButton.setDisable(true);
+                    startButton.setDisable(true);
+                    algorithmSelectButton.setDisable(true);
+                    nextStepButton.setDisable(false);
                     break;
 
                 case "Dijkstra":
@@ -207,6 +218,8 @@ public class ScreenController {
                 stepType = step.getType();
                 break;
             case "DFS":
+                step = dfs.nextStep();
+                stepType = step.getType();
                 break;
             case "Dijkstra":
                 break;

@@ -78,7 +78,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes are: " + graph.getNeighbours(currentNode), queue.toString(),null);
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), queue.toString(),null);
         }
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour, marks it as visited and
