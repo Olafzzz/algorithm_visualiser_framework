@@ -5,12 +5,24 @@ import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Stack;
 
+/**
+ * Implementation of the DFS algorithm which can be used to traverse the graph.
+ * The unique field for this class is the stack.
+ */
 public class DFSImplementation extends GeneralAlgorithmImplementation{
     private Stack<INode> stack;
 
+    /**
+     * This method is initialised with a graph, a start node and an end node to give information about the graph
+     * that is going to be traversed and at which node the algorithm should start and finish.
+     * This method also makes sure to reset any changes made prior.
+     * Difference between DFS and BFS class is the initalisation of the stack rather than the queue.
+     * @param graph is the graph the algorithm is going to traverse
+     * @param startNode is the start node that has been declared in the graph file
+     * @param endNode is the end node that has been declared in the graph file
+     */
     @Override
     public void start(IGraph graph, INode startNode, INode endNode){
         this.graph = graph;
@@ -27,11 +39,21 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         System.out.println("Visualisation of Dfs started");
     }
 
+    /**
+     * Method checks if the algorithm has any more steps or if it has finished
+     * @return true if algorithm has more steps to go through
+     */
     @Override
     public boolean hasNextStep() {
         return !hasFinished && (!stack.isEmpty() || neighbouringNodes != null || !hasStarted);
     }
 
+    /**
+     * This method represents a singular step of the algorithm and is designed to allow the user to step through the
+     * algorithm step by step.
+     * @return TraversalStep which gives information about the step to the Controller which then can decide what action
+     * to undertake when visualising the step.
+     */
     @Override
     public TraversalStep nextStep() {
         //Checks if the traversal has started, if not return the step indicating to display the starting message.
@@ -44,6 +66,8 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         If not it gets the neighbours of that node and stores them.
         This is a step which then returns the type visit as we are visiting a new node and getting the neighbours as well
         as looking at all the possible nodes.
+        For DFS this is where the nodes are set to visited, after they are popped from the stack to make sure no node
+        is skipped past.
         */
         if(neighbouringNodes == null){
             currentNode = stack.pop();
@@ -58,9 +82,9 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), stack.toString(),null);
         }
         /*
-        Checks if there are any neighbours left, if so it makes the nextNode the next neighbour, marks it as visited and
-        adds it to the queue. This returns the information that the edge has been checked and informs which node is
-        added to the queue.
+        Checks if there are any neighbours left, if so it makes the nextNode the next neighbour and
+        adds it to the stack. This returns the information that the edge has been checked and informs which node is
+        added to the stack.
         */
         if(neighbouringNodes.hasNext()) {
             INode nextNode = neighbouringNodes.next();
