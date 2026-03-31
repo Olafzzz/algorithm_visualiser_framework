@@ -79,6 +79,8 @@ public class ScreenController {
     private final Text typeOfStructure = new Text();
     private final Text finishedPathLabel = new Text();
     private final Text finishedPath = new Text();
+    private final Text visitedNodesLabel = new Text();
+    private final Text visitedNodes = new Text();
 
     private final ArrayList<INode> markedNodes = new ArrayList<>();
     private final ArrayList<IEdge> markedEdges = new ArrayList<>();
@@ -101,6 +103,13 @@ public class ScreenController {
         finishedPath.setY(40);
         finishedPath.setStyle("-fx-font-size: 14 arial");
 
+        visitedNodesLabel.setX(5);
+        visitedNodesLabel.setY(60);
+        visitedNodesLabel.setStyle("-fx-font-size: 14 arial");
+        visitedNodes.setX(5);
+        visitedNodes.setY(80);
+        visitedNodes.setStyle("-fx-font-size: 14 arial");
+
         errorMessage.setX(5);
         errorMessage.setY(25);
         errorMessage.setStyle("-fx-font-size: 18 arial");
@@ -119,6 +128,8 @@ public class ScreenController {
         textDisplayPane.getChildren().add(errorMessage);
         dataStrucutrePane.getChildren().add(typeOfStructure);
         dataStrucutrePane.getChildren().add(dataStructure);
+        dataStrucutrePane.getChildren().add(visitedNodesLabel);
+        dataStrucutrePane.getChildren().add(visitedNodes);
         finishedPathPane.getChildren().add(finishedPathLabel);
         finishedPathPane.getChildren().add(finishedPath);
     }
@@ -173,6 +184,7 @@ public class ScreenController {
         }
         dataStructure.setText("");
         finishedPath.setText("");
+        visitedNodes.setText("");
 
         //If the graph has not been loaded display error message
         if(!hasGraphLoaded){
@@ -188,6 +200,7 @@ public class ScreenController {
                 case "BFS":
                     selectedAlgorithm = "BFS";
                     typeOfStructure.setText("Queue:");
+                    visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("BFS visualisation initialised!");
                     bfs.start(graph,graph.getStartNode(),graph.getEndNode());
                     if(previousNode != null){
@@ -260,6 +273,7 @@ public class ScreenController {
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
                 stepMessage.setText(step.getMessage());
+                visitedNodes.setText(step.getVisitedNodes());
                 previousNode = step.getCurrent();
                 break;
             //Check edge step unmarks previous edges and nodes and marks the neighbour node that is possible to visit as
@@ -277,6 +291,7 @@ public class ScreenController {
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
+                visitedNodes.setText(step.getVisitedNodes());
 
                 stepMessage.setText(step.getMessage());
                 break;
@@ -296,6 +311,7 @@ public class ScreenController {
 
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
+                visitedNodes.setText(step.getVisitedNodes());
 
                 break;
 
@@ -322,6 +338,7 @@ public class ScreenController {
 
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
+                visitedNodes.setText(step.getVisitedNodes());
                 if(step.getCurrent() != null){
                     finalPathRepresentation(step.getPath());
                 }

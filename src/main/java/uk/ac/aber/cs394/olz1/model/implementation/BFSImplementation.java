@@ -27,6 +27,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         this.startNode = startNode;
         this.endNode = endNode;
         childParentMap = new HashMap<>();
+        visitedNodes = new ArrayList<>();
         graph.reset();
         queue = new LinkedList<>();
         queue.add(startNode);
@@ -67,6 +68,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         */
         if(neighbouringNodes == null){
             currentNode = queue.poll();
+            visitedNodes.add(currentNode);
             if(currentNode.equals(endNode)){
                 dataStructureVisualisation = queue.toString();
                 hasFinished = true;
@@ -74,7 +76,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), queue.toString(),null);
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), queue.toString(),null, visitedNodes.toString());
         }
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour, marks it as visited and
@@ -87,7 +89,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               nextNode.setVisited(true);
               queue.add(nextNode);
               childParentMap.putIfAbsent(nextNode, currentNode);
-              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null);
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes.toString());
           }
           //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
           return nextStep();

@@ -4,7 +4,9 @@ import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Stack;
 
 /**
@@ -29,6 +31,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         this.startNode = startNode;
         this.endNode = endNode;
         childParentMap = new HashMap<>();
+        visitedNodes = new ArrayList<>();
         graph.reset();
         stack = new Stack<>();
         stack.add(startNode);
@@ -72,6 +75,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         if(neighbouringNodes == null){
             currentNode = stack.pop();
             currentNode.setVisited(true);
+            visitedNodes.add(currentNode);
             if(currentNode.equals(endNode)){
                 dataStructureVisualisation = stack.toString();
                 hasFinished = true;
@@ -79,7 +83,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), stack.toString(),null);
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), stack.toString(),null, visitedNodes.toString());
         }
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour and
@@ -91,7 +95,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             if(!nextNode.isVisited()){
                 stack.push(nextNode);
                 childParentMap.putIfAbsent(nextNode, currentNode);
-                return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to the stack.", stack.toString(),null);
+                return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to the stack.", stack.toString(),null, visitedNodes.toString());
             }
             //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
             return nextStep();
