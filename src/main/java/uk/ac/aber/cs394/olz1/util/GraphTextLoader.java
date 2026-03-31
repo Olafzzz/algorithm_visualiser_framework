@@ -44,11 +44,26 @@ public class GraphTextLoader {
                 String[] partOfLine = fileLine.split("\\s+");
                 //Switch case using which part of file is currently being read for the cases determining what operations take place.
                 switch(partOfFile){
+                    //Checks if any of the lines start with hashtags if not it's clear that the format is wrong and returns the error message.
                     case 0:
                         graph.setErrorMessage("Invalid file format provided");
                         break;
-                    //Adding nodes to the graph
+                    //Checks whether the graph is directional("Y") or not ("N") if not marked with either of those return error.
                     case 1:
+                        String directed = partOfLine[0];
+                        directed.toUpperCase();
+                        if(directed.equals("Y")) {
+                            graph.setDirected(true);
+                        }
+                        else if (directed.equals("N")) {
+                            graph.setDirected(false);
+                        }
+                        else{
+                            graph.setErrorMessage("Invalid file format provided, no indication whether the graph is directed or not.");
+                        }
+                        break;
+                    //Adding nodes to the graph
+                    case 2:
                         String id = partOfLine[0];
                         double x = Double.parseDouble(partOfLine[1]);
                         double y = Double.parseDouble(partOfLine[2]);
@@ -57,13 +72,19 @@ public class GraphTextLoader {
                         break;
 
                     //Adding edges to the graph
-                    case 2:
+                    case 3:
                         if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null ){
                             INode outNode = graph.getNodeById(partOfLine[0]);
                             INode targetNode = graph.getNodeById(partOfLine[1]);
                             double edgeWeight = Double.parseDouble(partOfLine[2]);
-                            IEdge edge = new Edge(outNode, targetNode, edgeWeight);
-                            graph.addEdge(edge);
+                            if(graph.getEdge(outNode, targetNode) == null){
+                                IEdge edge = new Edge(outNode, targetNode, edgeWeight);
+                                graph.addEdge(edge);
+                                if(!graph.isDirected() && graph.getEdge(targetNode, outNode) == null){
+                                    IEdge oppositeEdge = new Edge(targetNode, outNode, edgeWeight);
+                                    graph.addEdge(oppositeEdge);
+                                }
+                            }
                         }
                         else{
                             graph.setErrorMessage("Invalid edges in text file.");
@@ -71,7 +92,7 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the start node
-                    case 3:
+                    case 4:
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
                         }
@@ -81,7 +102,7 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the end node
-                    case 4:
+                    case 5:
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setEndNode(graph.getNodeById(partOfLine[0]));
                         }

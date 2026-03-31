@@ -82,10 +82,27 @@ public interface IGraph {
      */
     INode getEndNode();
 
+    /**
+     * Sets the error message when trying to load in the graph
+     * @param errorMessage to be displayed on the UI when the graph is invalid.
+     */
     void setErrorMessage(String errorMessage);
 
+    /**
+     * @return errorMessage to be displayed on the UI when the graph is invalid.
+     */
     String getErrorMessage();
 
+    /**
+     * Method that sets whether the graph traversal is directed or not.
+     * @param directed to indicate path of traversal and edges that need to be formed.
+     */
+    void setDirected(boolean directed);
+
+    /**
+     * @return directed to check whether the graph is directed or not.
+     */
+    boolean isDirected();
 
 
 }

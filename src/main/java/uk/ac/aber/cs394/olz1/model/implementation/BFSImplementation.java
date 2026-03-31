@@ -8,14 +8,10 @@ import java.util.*;
 
 /**
  * Class that implements the BFS algorithm that traverses the graph.
- * The unique fields for BFS are a Queue to store the visited nodes,
- * Iterator that can be used to loop through the collection of nodes,
- * and a currentNode that stores the node the algorithm is currently at.
+ * The unique fields for BFS is a Queue to store the visited nodes.
  */
 public class BFSImplementation extends GeneralAlgorithmImplementation{
     private Queue<INode> queue;
-    private Iterator<INode> neighbouringNodes;
-    private INode currentNode;
 
     /**
      * This method is initialised with a graph, a start node and an end node to give information about the graph

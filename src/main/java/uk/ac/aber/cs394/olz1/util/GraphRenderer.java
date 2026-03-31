@@ -15,6 +15,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Class that contains methods in order to render and build the graph by using javafx
+ * The fields of the class are a list of nodes and edges that need to be stored to keep track of them and
+ * a map of edges to lines as well as nodes to circles in order to have a direct reference to each circle by referencing
+ * the node and the same goes for edges and lines.
+ */
 public class GraphRenderer {
     List<INode> nodes;
     List<IEdge> edges;
@@ -22,6 +28,12 @@ public class GraphRenderer {
     Map<INode, Circle> nodeCircles = new HashMap<>();
 
 
+    /**
+     * Method that renders the graph onto the graph pane by the use of circles and lines as well as text on top of the
+     * circles to represent the node ID.
+     * @param graphPane is the pane where the graph is going to be displayed.
+     * @param graph is the graph that has the nodes and edges rendered from.
+     */
     public void renderGraph(Pane graphPane, IGraph graph){
         graphPane.getChildren().clear();
         nodes = new ArrayList<>(graph.getNodes());
@@ -50,28 +62,48 @@ public class GraphRenderer {
         }
     }
 
+    /**
+     * Changes the colour of the circle to reference the node being marked. This symbolises the current node.
+     * @param node that needs to be marked.
+     */
     public void markCurrentNode(INode node){
         Circle circle = nodeCircles.get(node);
         circle.setStroke(Color.DARKGREEN);
         circle.setFill(Color.LIGHTGREEN);
     }
 
+    /**
+     * Changes the colour of the line to reference the edge being marked. This symbolises the current edge.
+     * @param edge that needs to be marked.
+     */
     public void markCurrentEdge(IEdge edge){
         Line line = edgeLines.get(edge);
         line.setStroke(Color.DARKGREEN);
     }
 
+    /**
+     * Changes the colour of the circle back to black and white in order to symbolise the node no longer being marked.
+     * @param node is the node that needs to be unmarked.
+     */
     public void unMarkNode(INode node){
         Circle circle = nodeCircles.get(node);
         circle.setStroke(Color.BLACK);
         circle.setFill(Color.WHITE);
     }
 
+    /**
+     * Changes the colour of the line back to default in order to symbolise the edge no longer being marked.
+     * @param edge is the edge that needs to be unmarked.
+     */
     public void unMarkEdge(IEdge edge){
         Line line = edgeLines.get(edge);
         line.setStroke(Color.BLACK);
     }
 
+    /**
+     * Highlights the circle in yellow to symbolise the possible node to be visited.
+     * @param node is the neighbour node that can be visited.
+     */
     public void highlightPossibleNode(INode node){
         Circle circle = nodeCircles.get(node);
         circle.setStroke(Color.YELLOW);

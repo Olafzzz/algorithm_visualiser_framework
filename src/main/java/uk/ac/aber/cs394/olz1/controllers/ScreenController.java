@@ -47,35 +47,23 @@ public class ScreenController {
     @FXML
     private Button nextStepButton;
 
-    private ObservableList<String> algorithmSelectList = FXCollections.observableArrayList("BFS","DFS","Dijkstra"); //List of all algorithms a user can select
+    private final ObservableList<String> algorithmSelectList = FXCollections.observableArrayList("BFS","DFS","Dijkstra"); //List of all algorithms a user can select
 
     private IGraph graph = new Graph();
 
-    private BFSImplementation bfs = new BFSImplementation();
+    private final GraphRenderer graphRenderer = new GraphRenderer();
 
-    private DFSImplementation dfs = new DFSImplementation();
+    private final BFSImplementation bfs = new BFSImplementation();
+
+    private final DFSImplementation dfs = new DFSImplementation();
 
     private boolean hasGraphLoaded = false;
-
-    private GraphRenderer graphRenderer = new GraphRenderer();
-
-    private Text stepMessage = new Text();
 
     private INode previousNode;
 
     private IEdge previousEdge;
 
     private INode highlightedNode;
-
-    private Text errorMessage = new Text();
-
-    private Text dataStructure = new Text();
-
-    private Text typeOfStructure = new Text();
-
-    private Text finishedPathLabel = new Text();
-
-    private Text finishedPath = new Text();
 
     private File graphFile;
 
@@ -85,9 +73,20 @@ public class ScreenController {
 
     private TypeOfStep stepType;
 
-    private ArrayList<INode> markedNodes = new ArrayList<>();
-    private ArrayList<IEdge> markedEdges = new ArrayList<>();
+    private final Text stepMessage = new Text();
+    private final Text errorMessage = new Text();
+    private final Text dataStructure = new Text();
+    private final Text typeOfStructure = new Text();
+    private final Text finishedPathLabel = new Text();
+    private final Text finishedPath = new Text();
 
+    private final ArrayList<INode> markedNodes = new ArrayList<>();
+    private final ArrayList<IEdge> markedEdges = new ArrayList<>();
+
+    /**
+     * initialize method sets the algorithm drop down menu, disables next step on start up, adds all necessary text
+     * to the scene as well as sets its font size and style.
+     */
     @FXML
     public void initialize(){
         algorithmSelectButton.setValue("Select Algorithm");
@@ -124,7 +123,14 @@ public class ScreenController {
         finishedPathPane.getChildren().add(finishedPath);
     }
 
+    /**
+     * loadGraph() method is used to allow the user to browse file explorer and choose the text file containing the graph,
+     * checks if no errors have happened during loading and either renders the graph or displays the error message.
+     * Checks if a graph file has previously been loaded and if so clears everything ready for a new input.
+     * Used with the loadGraph button.
+     */
     public void loadGraph(){
+        //Resets everything if another graph is being loaded.
         if(graphFile!=null){
             graphFile = null;
             graph = null;
@@ -132,12 +138,15 @@ public class ScreenController {
             stepMessage.setText("");
             graphPane.getChildren().clear();
         }
+        //Prompts the user to selects a file.
         GraphTextLoader graphLoader = new GraphTextLoader();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Graph text file");
         graphFile = fileChooser.showOpenDialog(null);
+        //Get path of file and load graph + check if no error message
         if(graphFile != null){
             graph = graphLoader.LoadGraph(graphFile.getAbsolutePath());
+            //Display error message if there is one otherwise render the graph.
             if(graph.getErrorMessage()!=null){
                 errorMessage.setText(graph.getErrorMessage());
             }
@@ -149,6 +158,10 @@ public class ScreenController {
         }
     }
 
+    /**
+     * Method to start the visualiser when the start button is pressed. Handles checking which algorithm is selected
+     * and if the graph has been loaded.
+     */
     public void startVisualiser(){
 
         //Resets any changes made if user wants to run the algorithm through again
@@ -161,13 +174,17 @@ public class ScreenController {
         dataStructure.setText("");
         finishedPath.setText("");
 
+        //If the graph has not been loaded display error message
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
-
         }
         else{
+            //Reset error message in case it has been previously set.
             errorMessage.setText("");
+            //Switch statement with the cases getting the value of drop down menu.
             switch(algorithmSelectButton.getValue()){
+                //For BFS use a queue data structure visualiser, start bfs on the graph and unmark any nodes just in case.
+                //Disable every button except next step and quit during the traversal.
                 case "BFS":
                     selectedAlgorithm = "BFS";
                     typeOfStructure.setText("Queue:");
@@ -181,7 +198,8 @@ public class ScreenController {
                     algorithmSelectButton.setDisable(true);
                     nextStepButton.setDisable(false);
                     break;
-
+                //For DFS use a stack data structure visualiser, start dfs on the graph and unmark any nodes just in case.
+                //Disable every button except next step and quit during the traversal.
                 case "DFS" :
                     selectedAlgorithm = "DFS";
                     typeOfStructure.setText("Stack:");
@@ -195,13 +213,19 @@ public class ScreenController {
                     algorithmSelectButton.setDisable(true);
                     nextStepButton.setDisable(false);
                     break;
-
+                //For Dijkstra use a Priority Queue data structure visualiser, start Dijkstra on the graph and unmark any nodes just in case.
+                //Disable every button except next step and quit during the traversal.
                 case "Dijkstra":
                     selectedAlgorithm = "Dijkstra";
                     typeOfStructure.setText("Priority Queue:");
                     stepMessage.setText("Dijkstra visualisation initialised!");
+                    loadGraphButton.setDisable(true);
+                    startButton.setDisable(true);
+                    algorithmSelectButton.setDisable(true);
+                    nextStepButton.setDisable(false);
                     break;
-
+                //If the user tries to start without selecting the algorithm throw an error message telling them to
+                //select an algorithm.
                 case "Select Algorithm":
                     errorMessage.setText("Please select an algorithm!");
                     break;
@@ -211,7 +235,13 @@ public class ScreenController {
         }
     }
 
+    /**
+     * Method that handles the next step click through by stepping through an algorithm, implementation is quite general
+     * and counts on steps being returned by the algorithm itself.
+     */
     public void nextStep(){
+        //Checks with algorithm has been selected and sets the step to that of that algorithm
+        //Gets the type of the step from the step itself.
         switch(selectedAlgorithm){
             case "BFS":
                 step = bfs.nextStep();
@@ -224,13 +254,17 @@ public class ScreenController {
             case "Dijkstra":
                 break;
         }
+        //Checks what kind of step has been returned by the algorithm.
         switch(stepType){
+            //Start gets current node and returns the start message, sets the previous node to the current node.
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
                 stepMessage.setText(step.getMessage());
                 previousNode = step.getCurrent();
                 break;
-
+            //Check edge step unmarks previous edges and nodes and marks the neighbour node that is possible to visit as
+            //well as the edge to that node. Updates the data structure visualization as nodes will be added.
+            //Also returns the message of current step.
             case TypeOfStep.CHECK_EDGE:
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
@@ -246,7 +280,8 @@ public class ScreenController {
 
                 stepMessage.setText(step.getMessage());
                 break;
-
+            //Visit step unmarks previous nodes and edges, marks the current node to symbolise which one the algorithm
+            //is at. Update data structure text and the step message.
             case TypeOfStep.VISIT:
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
@@ -264,6 +299,8 @@ public class ScreenController {
 
                 break;
 
+            //Finish step unmarks all previous nodes and edges, highlights current node, enables all buttons.
+            //If the final node has been reached highlight the path from start to finish.
             case TypeOfStep.FINISH:
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
@@ -293,10 +330,17 @@ public class ScreenController {
 
     }
 
+    /**
+     * Method that quits the application if the quit button is pressed.
+     */
     public void quit(){
         javafx.application.Platform.exit();
     }
 
+    /**
+     * Method that highlights the final path of nodes and edges to get from start node to finish.
+     * @param childParentNodes is the arraylist that represent the final path in order of end node to start node.
+     */
     public void finalPathRepresentation(ArrayList<INode> childParentNodes){
         finishedPath.setText(childParentNodes.reversed().toString());
         for(int i = 0; i < childParentNodes.size(); i++){

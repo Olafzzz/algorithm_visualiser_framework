@@ -39,5 +39,6 @@ public class Edge implements IEdge {
         return this.weight;
     }
 
-
+    @Override
+    public String toString(){return this.source.toString() + " -> " + this.target.toString();}
 }

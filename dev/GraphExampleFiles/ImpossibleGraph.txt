@@ -1,4 +1,6 @@
-#Nodes(Node, X co-ordinate, Y co-ordinate) 
+#Directed(Y/N)
+Y
+#Nodes(Node, X co-ordinate, Y co-ordinate)
 A 100 100 
 B 200 100 
 C 150 200

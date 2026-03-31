@@ -21,6 +21,8 @@ public class Graph implements IGraph {
     INode endNode;
 
     String errorMessage = null;
+
+    boolean directed = false;
     /**
      * Adds a node to the hashmap if the node doesn't exist already
      * The ArrayList is a space where all the edges will be stored for that node
@@ -117,4 +119,12 @@ public class Graph implements IGraph {
 
     @Override
     public String getErrorMessage(){return this.errorMessage;}
+
+    @Override
+    public void setDirected(boolean directed){
+        this.directed = directed;
+    }
+
+    @Override
+    public boolean isDirected(){return this.directed;}
 }
