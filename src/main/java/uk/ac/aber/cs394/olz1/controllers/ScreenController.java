@@ -186,6 +186,9 @@ public class ScreenController {
         finishedPath.setText("");
         visitedNodes.setText("");
 
+        previousEdge = null;
+        previousNode = null;
+
         //If the graph has not been loaded display error message
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
@@ -216,6 +219,7 @@ public class ScreenController {
                 case "DFS" :
                     selectedAlgorithm = "DFS";
                     typeOfStructure.setText("Stack:");
+                    visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("DFS visualisation initialised!");
                     dfs.start(graph,graph.getStartNode(),graph.getEndNode());
                     if(previousNode != null){
@@ -282,11 +286,17 @@ public class ScreenController {
             case TypeOfStep.CHECK_EDGE:
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
+                    if(!graph.isDirected() && (graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null)){
+                        graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
+                    }
                 }
                 if(highlightedNode != null){
                     graphRenderer.unMarkNode(highlightedNode);
                 }
                 graphRenderer.markCurrentEdge(step.getEdge());
+                if(!graph.isDirected() && (graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()) != null)){
+                    graphRenderer.markCurrentEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
+                }
                 highlightedNode = step.getTarget();
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
@@ -301,6 +311,9 @@ public class ScreenController {
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
+                    if(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null){
+                        graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
+                    }
                 }
                 if(highlightedNode != null){
                     graphRenderer.unMarkNode(highlightedNode);
@@ -321,6 +334,9 @@ public class ScreenController {
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
+                    if(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null){
+                        graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
+                    }
                 }
                 if(highlightedNode != null){
                     graphRenderer.unMarkNode(highlightedNode);
@@ -369,6 +385,12 @@ public class ScreenController {
                 IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
                 graphRenderer.markCurrentEdge(currentEdge);
                 markedEdges.add(currentEdge);
+                if(graph.getEdge(currentEdge.getTarget(),currentEdge.getSource()) != null){
+                    graphRenderer.markCurrentEdge(graph.getEdge(currentEdge.getTarget(),currentEdge.getSource()));
+                    IEdge reverseCurrentEdge = graph.getEdge(currentEdge.getTarget(),currentEdge.getSource());
+                    markedEdges.add(reverseCurrentEdge);
+                }
+
             }
         }
     }
