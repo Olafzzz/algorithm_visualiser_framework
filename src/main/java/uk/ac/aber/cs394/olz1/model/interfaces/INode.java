@@ -36,4 +36,15 @@ public interface INode {
      */
     boolean isVisited();
 
+    /**
+     * Returns the current weight of the node.
+     * @return weight.
+     */
+    double getWeight();
+
+    /**
+     * Set and update the weight of the node.
+     * @param weight the value that the weight needs to be updated to.
+     */
+    void setWeight(double weight);
 }

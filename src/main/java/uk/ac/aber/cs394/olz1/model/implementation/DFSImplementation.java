@@ -6,7 +6,6 @@ import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Stack;
 
 /**
@@ -69,12 +68,9 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         If not it gets the neighbours of that node and stores them.
         This is a step which then returns the type visit as we are visiting a new node and getting the neighbours as well
         as looking at all the possible nodes.
-        For DFS this is where the nodes are set to visited, after they are popped from the stack to make sure no node
-        is skipped past.
         */
         if(neighbouringNodes == null){
             currentNode = stack.pop();
-            currentNode.setVisited(true);
             visitedNodes.add(currentNode);
             if(currentNode.equals(endNode)){
                 dataStructureVisualisation = stack.toString();
@@ -88,12 +84,13 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour and
         adds it to the stack. This returns the information that the edge has been checked and informs which node is
-        added to the stack.
+        added to the stack. Marks the node as visited.
         */
         if(neighbouringNodes.hasNext()) {
             INode nextNode = neighbouringNodes.next();
             if(!nextNode.isVisited()){
                 stack.push(nextNode);
+                nextNode.setVisited(true);
                 childParentMap.putIfAbsent(nextNode, currentNode);
                 return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to the stack.", stack.toString(),null, visitedNodes.toString());
             }

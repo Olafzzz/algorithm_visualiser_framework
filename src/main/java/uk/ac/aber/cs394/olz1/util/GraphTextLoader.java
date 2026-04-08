@@ -77,6 +77,9 @@ public class GraphTextLoader {
                             INode outNode = graph.getNodeById(partOfLine[0]);
                             INode targetNode = graph.getNodeById(partOfLine[1]);
                             double edgeWeight = Double.parseDouble(partOfLine[2]);
+                            if(edgeWeight < 0){
+                                graph.setErrorMessage("Edge weights cannot be negative.");
+                            }
                             if(graph.getEdge(outNode, targetNode) == null){
                                 IEdge edge = new Edge(outNode, targetNode, edgeWeight);
                                 graph.addEdge(edge);

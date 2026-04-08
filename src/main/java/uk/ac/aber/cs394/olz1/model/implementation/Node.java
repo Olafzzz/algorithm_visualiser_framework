@@ -9,6 +9,7 @@ public class Node implements INode {
     String id;
     double x;
     double y;
+    double weight;
     boolean visited;
 
     /**
@@ -47,6 +48,12 @@ public class Node implements INode {
     public boolean isVisited(){
         return visited;
     }
+
+    @Override
+    public double getWeight(){return this.weight;}
+
+    @Override
+    public void setWeight(double weight){this.weight = weight;}
 
     @Override
     public String toString(){return id;}
