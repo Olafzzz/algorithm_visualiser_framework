@@ -26,7 +26,6 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         this.graph = graph;
         this.startNode = startNode;
         this.endNode = endNode;
-        childParentMap = new HashMap<>();
         visitedNodes = new ArrayList<>();
         graph.reset();
         queue = new LinkedList<>();
@@ -88,7 +87,8 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
           if(!nextNode.isVisited()){
               nextNode.setVisited(true);
               queue.add(nextNode);
-              childParentMap.putIfAbsent(nextNode, currentNode);
+              nextNode.setParent(currentNode);
+              //childParentMap.putIfAbsent(nextNode, currentNode);
               return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes.toString());
           }
           //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.

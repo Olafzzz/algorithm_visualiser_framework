@@ -9,8 +9,9 @@ public class Node implements INode {
     String id;
     double x;
     double y;
-    double weight;
+    double distance;
     boolean visited;
+    INode parent;
 
     /**
      * Constructor for the node class
@@ -50,10 +51,16 @@ public class Node implements INode {
     }
 
     @Override
-    public double getWeight(){return this.weight;}
+    public double getDistance(){return this.distance;}
 
     @Override
-    public void setWeight(double weight){this.weight = weight;}
+    public void setDistance(double distance){this.distance = distance;}
+
+    @Override
+    public void setParent(INode parent){this.parent = parent;}
+
+    @Override
+    public INode getParent(){return this.parent;}
 
     @Override
     public String toString(){return id;}

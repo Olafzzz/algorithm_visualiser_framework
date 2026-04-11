@@ -37,14 +37,19 @@ public interface INode {
     boolean isVisited();
 
     /**
-     * Returns the current weight of the node.
-     * @return weight.
+     * Returns the current distance of the node.
+     * @return distance.
      */
-    double getWeight();
+    double getDistance();
 
     /**
-     * Set and update the weight of the node.
-     * @param weight the value that the weight needs to be updated to.
+     * Set and update the distance of the node.
+     * @param distance the value that the distance needs to be updated to.
      */
-    void setWeight(double weight);
+    void setDistance(double distance);
+
+
+    void setParent(INode parent);
+
+    INode getParent();
 }

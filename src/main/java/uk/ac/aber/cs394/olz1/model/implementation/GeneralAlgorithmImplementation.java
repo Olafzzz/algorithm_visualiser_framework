@@ -6,9 +6,7 @@ import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
 
 /**
  * This is an abstract class that contains all the information and methods that are shared between all 3 algorithms
@@ -20,7 +18,6 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
     protected IGraph graph;
     protected boolean hasStarted;
     protected boolean hasFinished;
-    protected Map<INode, INode> childParentMap = new HashMap<>();
     protected String dataStructureVisualisation;
     protected Iterator<INode> neighbouringNodes;
     protected INode currentNode;
@@ -41,7 +38,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
      */
     protected TraversalStep finishingMessage(INode currentNode){
-        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStructureVisualisation, finalPathOfTraversal(childParentMap), visitedNodes.toString());
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes.toString());
     }
 
     /**
@@ -57,20 +54,16 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * This function takes a map of nodes as keys and their parent nodes as values, this is then used to backtrack
      * by starting with end node and get the parent of that node until the start node is reached, all of those nodes
      * are added to an arraylist forming a path from the end node to the start node that is then returned.
-     * @param childParentMap is the map of children as key and parents as values.
      * @return path is the arraylist containing the path from end node to start node.
      */
-    protected ArrayList<INode> finalPathOfTraversal(Map<INode, INode>childParentMap){
+    protected ArrayList<INode> finalPathOfTraversal(){
         ArrayList<INode> path = new ArrayList<>();
-        path.add(endNode);
         INode currentNode = endNode;
-        if(!childParentMap.isEmpty()){
-            while(currentNode != startNode){
-                INode parent = childParentMap.get(currentNode);
-                path.add(parent);
-                currentNode = parent;
-            }
+        while(currentNode != startNode){
+            path.add(currentNode);
+            currentNode = currentNode.getParent();
         }
+        path.add(startNode);
         return path;
     }
 }

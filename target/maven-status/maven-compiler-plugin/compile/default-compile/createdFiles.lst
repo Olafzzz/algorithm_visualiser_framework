@@ -11,6 +11,7 @@ uk\ac\aber\cs394\olz1\model\implementation\BFSImplementation.class
 uk\ac\aber\cs394\olz1\util\GraphRenderer.class
 uk\ac\aber\cs394\olz1\model\implementation\DFSImplementation.class
 uk\ac\aber\cs394\olz1\util\GraphTextLoader.class
+uk\ac\aber\cs394\olz1\model\implementation\DijkstraImplementation.class
 uk\ac\aber\cs394\olz1\model\interfaces\IAlgorithm.class
 uk\ac\aber\cs394\olz1\model\interfaces\TypeOfStep.class
 uk\ac\aber\cs394\olz1\model\implementation\Graph.class

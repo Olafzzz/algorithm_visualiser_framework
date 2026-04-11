@@ -5,7 +5,6 @@ import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Stack;
 
 /**
@@ -29,7 +28,6 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         this.graph = graph;
         this.startNode = startNode;
         this.endNode = endNode;
-        childParentMap = new HashMap<>();
         visitedNodes = new ArrayList<>();
         graph.reset();
         stack = new Stack<>();
@@ -91,7 +89,8 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             if(!nextNode.isVisited()){
                 stack.push(nextNode);
                 nextNode.setVisited(true);
-                childParentMap.putIfAbsent(nextNode, currentNode);
+                nextNode.setParent(currentNode);
+                //childParentMap.putIfAbsent(nextNode, currentNode);
                 return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to the stack.", stack.toString(),null, visitedNodes.toString());
             }
             //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
