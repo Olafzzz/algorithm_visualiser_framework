@@ -111,17 +111,30 @@ public class GraphRenderer {
         circle.setFill(Color.YELLOWGREEN);
     }
 
-    public void highlightNoUpdateNode(INode node){
+    /**
+     * Marks the node that is not being updated for whatever reason like if a node has already been visited.
+     * @param node is the node that needs to be marked.
+     */
+    public void markNoUpdateNode(INode node){
         Circle circle = nodeCircles.get(node);
         circle.setStroke(Color.RED);
         circle.setFill(Color.DARKRED);
     }
 
+    /**
+     * Marks the edge that leads to the node not being updated.
+     * @param edge connected between current node and the target node that is not being updated.
+     */
     public void markNoUpdateEdge(IEdge edge){
         Line line = edgeLines.get(edge);
         line.setStroke(Color.DARKRED);
     }
 
+    /**
+     * Visualises the weights of the edges.
+     * @param graphPane the pane where the weights need to be rendered in.
+     * @param graph the graph that is being visualised.
+     */
     public void addWeights(Pane graphPane, IGraph graph){
         edges = new ArrayList<>(graph.getEdges());
         for(IEdge edge: edges){
@@ -134,6 +147,10 @@ public class GraphRenderer {
         }
     }
 
+    /**
+     * Removes the visualisation of weights of the edges.
+     * @param graphPane the pane where the graph is found.
+     */
     public void removeWeight(Pane graphPane){
         for(Text weight : listOfWeights){
             graphPane.getChildren().remove(weight);

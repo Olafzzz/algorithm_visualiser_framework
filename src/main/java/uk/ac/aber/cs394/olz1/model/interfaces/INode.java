@@ -49,7 +49,15 @@ public interface INode {
     void setDistance(double distance);
 
 
+    /**
+     * Set and update the parent of the node.
+     * @param parent is the previous-linked node to the current one.
+     */
     void setParent(INode parent);
 
+    /**
+     * Return the parent of the current node.
+     * @return the parent of the node.
+     */
     INode getParent();
 }

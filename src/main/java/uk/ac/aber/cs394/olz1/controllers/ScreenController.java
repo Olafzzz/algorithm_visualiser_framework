@@ -199,6 +199,7 @@ public class ScreenController {
             switch(algorithmSelectButton.getValue()){
                 //For BFS use a queue data structure visualiser, start bfs on the graph and unmark any nodes just in case.
                 //Disable every button except next step and quit during the traversal.
+                //removeWeights displays the weights of the edges as bfs and dfs won't use them.
                 case "BFS":
                     selectedAlgorithm = "BFS";
                     typeOfStructure.setText("Queue:");
@@ -216,6 +217,7 @@ public class ScreenController {
                     break;
                 //For DFS use a stack data structure visualiser, start dfs on the graph and unmark any nodes just in case.
                 //Disable every button except next step and quit during the traversal.
+                //removeWeights displays the weights of the edges as bfs and dfs won't use them.
                 case "DFS" :
                     selectedAlgorithm = "DFS";
                     typeOfStructure.setText("Stack:");
@@ -233,6 +235,7 @@ public class ScreenController {
                     break;
                 //For Dijkstra use a Priority Queue data structure visualiser, start Dijkstra on the graph and unmark any nodes just in case.
                 //Disable every button except next step and quit during the traversal.
+                //addWeights displays the weights of the edges.
                 case "Dijkstra":
                     selectedAlgorithm = "Dijkstra";
                     typeOfStructure.setText("Priority Queue:");
@@ -295,6 +298,7 @@ public class ScreenController {
             case TypeOfStep.CHECK_EDGE:
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
+                    //Needs to highlight the edge going the opposite way if the graph is not directed this is seen throughout the code.
                     if(!graph.isDirected() && (graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null)){
                         graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
                     }
@@ -337,7 +341,7 @@ public class ScreenController {
                 visitedNodes.setText(step.getVisitedNodes());
 
                 break;
-
+            //Used for Dijkstra only to showcase the updating of distance and parent between nodes.
             case TypeOfStep.RELAX_EDGE:
                 if(previousEdge != null){
                     graphRenderer.unMarkEdge(previousEdge);
@@ -359,7 +363,8 @@ public class ScreenController {
                 visitedNodes.setText(step.getVisitedNodes());
                 stepMessage.setText(step.getMessage());
                 break;
-
+            //Used to show that there is no update happening to the node whether that is the node not being visited as it already has been
+            //or that the distance is not updated.
             case TypeOfStep.NO_UPDATE:
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
@@ -379,7 +384,7 @@ public class ScreenController {
                 previousNode = step.getCurrent();
                 previousEdge = step.getEdge();
                 highlightedNode = step.getTarget();
-                graphRenderer.highlightNoUpdateNode(highlightedNode);
+                graphRenderer.markNoUpdateNode(highlightedNode);
                 stepMessage.setText(step.getMessage());
                 break;
             //Finish step unmarks all previous nodes and edges, highlights current node, enables all buttons.

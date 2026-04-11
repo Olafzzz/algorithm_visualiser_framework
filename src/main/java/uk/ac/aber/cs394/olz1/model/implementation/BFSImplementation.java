@@ -90,7 +90,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               nextNode.setParent(currentNode);
               return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes.toString());
           }
-          //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.
+            //This returns a new step to inform of no changes if a node has already been visited but there is another outgoing edge to it.
             return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, nextNode, graph.getEdge(currentNode,nextNode), "Node " + nextNode + " has already been visited so no update needed.", null, null, null);
         }
         /*
