@@ -10,5 +10,6 @@ public enum TypeOfStep {
     VISIT,
     CHECK_EDGE,
     RELAX_EDGE,
+    NO_UPDATE,
     FINISH
 }

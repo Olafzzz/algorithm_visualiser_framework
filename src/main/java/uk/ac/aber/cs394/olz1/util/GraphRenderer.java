@@ -26,6 +26,7 @@ public class GraphRenderer {
     List<IEdge> edges;
     Map<IEdge, Line> edgeLines = new HashMap<>();
     Map<INode, Circle> nodeCircles = new HashMap<>();
+    ArrayList<Text> listOfWeights = new ArrayList<>();
 
 
     /**
@@ -108,5 +109,34 @@ public class GraphRenderer {
         Circle circle = nodeCircles.get(node);
         circle.setStroke(Color.YELLOW);
         circle.setFill(Color.YELLOWGREEN);
+    }
+
+    public void highlightNoUpdateNode(INode node){
+        Circle circle = nodeCircles.get(node);
+        circle.setStroke(Color.RED);
+        circle.setFill(Color.DARKRED);
+    }
+
+    public void markNoUpdateEdge(IEdge edge){
+        Line line = edgeLines.get(edge);
+        line.setStroke(Color.DARKRED);
+    }
+
+    public void addWeights(Pane graphPane, IGraph graph){
+        edges = new ArrayList<>(graph.getEdges());
+        for(IEdge edge: edges){
+            Text weight = new Text();
+            weight.setText(String.valueOf(edge.getWeight()));
+            weight.setX((edge.getTarget().getX() + edge.getSource().getX()) / 2 );
+            weight.setY((edge.getTarget().getY() + edge.getSource().getY()) / 2 );
+            listOfWeights.add(weight);
+            graphPane.getChildren().add(weight);
+        }
+    }
+
+    public void removeWeight(Pane graphPane){
+        for(Text weight : listOfWeights){
+            graphPane.getChildren().remove(weight);
+        }
     }
 }

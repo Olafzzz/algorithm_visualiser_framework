@@ -70,7 +70,7 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
                 priorityQueue.add(neighbour);
                 return new TraversalStep(TypeOfStep.RELAX_EDGE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "Better path found so updating distance and parent.", priorityQueue.toString(), null, visitedNodes.toString());
             }
-            return nextStep();
+            return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "No better path found therefore no update.", null, null, null);
         }
         if(priorityQueue.isEmpty() && !endNode.isVisited()){
             hasFinished = true;

@@ -208,6 +208,7 @@ public class ScreenController {
                     if(previousNode != null){
                         graphRenderer.unMarkNode(previousNode);
                     }
+                    graphRenderer.removeWeight(graphPane);
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
@@ -224,6 +225,7 @@ public class ScreenController {
                     if(previousNode != null){
                         graphRenderer.unMarkNode(previousNode);
                     }
+                    graphRenderer.removeWeight(graphPane);
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
@@ -240,6 +242,7 @@ public class ScreenController {
                     if(previousNode != null){
                         graphRenderer.unMarkNode(previousNode);
                     }
+                    graphRenderer.addWeights(graphPane, graph);
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
@@ -304,6 +307,7 @@ public class ScreenController {
                     graphRenderer.markCurrentEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
                 }
                 highlightedNode = step.getTarget();
+                graphRenderer.markCurrentNode(step.getCurrent());
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
@@ -353,6 +357,29 @@ public class ScreenController {
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
                 visitedNodes.setText(step.getVisitedNodes());
+                stepMessage.setText(step.getMessage());
+                break;
+
+            case TypeOfStep.NO_UPDATE:
+                graphRenderer.unMarkNode(previousNode);
+                if(previousEdge != null){
+                    graphRenderer.unMarkEdge(previousEdge);
+                    if(!graph.isDirected() && (graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null)){
+                        graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
+                    }
+                }
+                if(highlightedNode != null){
+                    graphRenderer.unMarkNode(highlightedNode);
+                }
+                graphRenderer.markNoUpdateEdge(step.getEdge());
+                if(!graph.isDirected() && (graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()) != null)){
+                    graphRenderer.markNoUpdateEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
+                }
+                graphRenderer.markCurrentNode(step.getCurrent());
+                previousNode = step.getCurrent();
+                previousEdge = step.getEdge();
+                highlightedNode = step.getTarget();
+                graphRenderer.highlightNoUpdateNode(highlightedNode);
                 stepMessage.setText(step.getMessage());
                 break;
             //Finish step unmarks all previous nodes and edges, highlights current node, enables all buttons.
