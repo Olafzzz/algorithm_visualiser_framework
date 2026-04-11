@@ -8,10 +8,7 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
-import uk.ac.aber.cs394.olz1.model.implementation.BFSImplementation;
-import uk.ac.aber.cs394.olz1.model.implementation.DFSImplementation;
-import uk.ac.aber.cs394.olz1.model.implementation.Graph;
-import uk.ac.aber.cs394.olz1.model.implementation.TraversalStep;
+import uk.ac.aber.cs394.olz1.model.implementation.*;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
@@ -56,6 +53,8 @@ public class ScreenController {
     private final BFSImplementation bfs = new BFSImplementation();
 
     private final DFSImplementation dfs = new DFSImplementation();
+
+    private final DijkstraImplementation dijkstra = new DijkstraImplementation();
 
     private boolean hasGraphLoaded = false;
 
@@ -235,7 +234,12 @@ public class ScreenController {
                 case "Dijkstra":
                     selectedAlgorithm = "Dijkstra";
                     typeOfStructure.setText("Priority Queue:");
+                    visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("Dijkstra visualisation initialised!");
+                    dijkstra.start(graph,graph.getStartNode(),graph.getEndNode());
+                    if(previousNode != null){
+                        graphRenderer.unMarkNode(previousNode);
+                    }
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
@@ -269,6 +273,8 @@ public class ScreenController {
                 stepType = step.getType();
                 break;
             case "Dijkstra":
+                step = dijkstra.nextStep();
+                stepType = step.getType();
                 break;
         }
         //Checks what kind of step has been returned by the algorithm.
@@ -328,6 +334,27 @@ public class ScreenController {
 
                 break;
 
+            case TypeOfStep.RELAX_EDGE:
+                if(previousEdge != null){
+                    graphRenderer.unMarkEdge(previousEdge);
+                    if(!graph.isDirected() && (graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()) != null)){
+                        graphRenderer.unMarkEdge(graph.getEdge(previousEdge.getTarget(),previousEdge.getSource()));
+                    }
+                }
+                if(highlightedNode != null){
+                    graphRenderer.unMarkNode(highlightedNode);
+                }
+                graphRenderer.markCurrentEdge(step.getEdge());
+                if(!graph.isDirected() && (graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()) != null)){
+                    graphRenderer.markCurrentEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
+                }
+                highlightedNode = step.getTarget();
+                graphRenderer.highlightPossibleNode(highlightedNode);
+                previousEdge = step.getEdge();
+                dataStructure.setText(step.getDataStructure());
+                visitedNodes.setText(step.getVisitedNodes());
+                stepMessage.setText(step.getMessage());
+                break;
             //Finish step unmarks all previous nodes and edges, highlights current node, enables all buttons.
             //If the final node has been reached highlight the path from start to finish.
             case TypeOfStep.FINISH:

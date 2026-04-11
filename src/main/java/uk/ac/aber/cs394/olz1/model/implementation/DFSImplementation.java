@@ -90,7 +90,6 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
                 stack.push(nextNode);
                 nextNode.setVisited(true);
                 nextNode.setParent(currentNode);
-                //childParentMap.putIfAbsent(nextNode, currentNode);
                 return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to the stack.", stack.toString(),null, visitedNodes.toString());
             }
             //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.

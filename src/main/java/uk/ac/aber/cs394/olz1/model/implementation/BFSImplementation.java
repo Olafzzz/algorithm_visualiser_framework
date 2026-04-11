@@ -88,7 +88,6 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               nextNode.setVisited(true);
               queue.add(nextNode);
               nextNode.setParent(currentNode);
-              //childParentMap.putIfAbsent(nextNode, currentNode);
               return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes.toString());
           }
           //This returns a new step to ignore if a node has already been visited but there is another outgoing edge to it.

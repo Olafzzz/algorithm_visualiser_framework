@@ -2,6 +2,7 @@ package uk.ac.aber.cs394.olz1.model.implementation;
 
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
+import uk.ac.aber.cs394.olz1.model.interfaces.TypeOfStep;
 
 import java.util.*;
 
@@ -17,7 +18,6 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
         graph.reset();
         priorityQueue = new PriorityQueue<>(Comparator.comparingDouble(INode::getDistance));
         priorityQueue.add(startNode);
-        startNode.setVisited(true);
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
@@ -44,6 +44,39 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
             hasStarted = true;
             return startingMessage();
         }
-        return null;
+        if(neighbouringNodes == null){
+            currentNode = priorityQueue.poll();
+            if(currentNode.isVisited()){
+                return nextStep();
+            }
+            visitedNodes.add(currentNode);
+            currentNode.setVisited(true);
+            if(currentNode.equals(endNode)){
+                dataStructureVisualisation = priorityQueue.toString();
+                hasFinished = true;
+                return finishingMessage(currentNode);
+            }
+            neighbouringNodes = graph.getNeighbours(currentNode).iterator();
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), priorityQueue.toString(),null, visitedNodes.toString());
+        }
+
+        if(neighbouringNodes.hasNext()){
+            INode neighbour = neighbouringNodes.next();
+            double newDistance = currentNode.getDistance() + graph.getEdge(currentNode,neighbour).getWeight();
+            if(newDistance < neighbour.getDistance()){
+                priorityQueue.remove(neighbour);
+                neighbour.setDistance(newDistance);
+                neighbour.setParent(currentNode);
+                priorityQueue.add(neighbour);
+                return new TraversalStep(TypeOfStep.RELAX_EDGE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "Better path found so updating distance and parent.", priorityQueue.toString(), null, visitedNodes.toString());
+            }
+            return nextStep();
+        }
+        if(priorityQueue.isEmpty() && !endNode.isVisited()){
+            hasFinished = true;
+            return failedMessage();
+        }
+        neighbouringNodes = null;
+        return nextStep();
     }
 }
