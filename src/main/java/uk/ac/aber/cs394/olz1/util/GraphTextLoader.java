@@ -62,8 +62,14 @@ public class GraphTextLoader {
                             graph.setErrorMessage("Invalid file format provided, no indication whether the graph is directed or not.");
                         }
                         break;
-                    //Adding nodes to the graph
+
                     case 2:
+                        if(partOfLine[0].equals("1")){
+                            graph.setExploreAll(true);
+                        }
+                        break;
+                    //Adding nodes to the graph
+                    case 3:
                         String id = partOfLine[0];
                         double x = Double.parseDouble(partOfLine[1]);
                         double y = Double.parseDouble(partOfLine[2]);
@@ -72,7 +78,7 @@ public class GraphTextLoader {
                         break;
 
                     //Adding edges to the graph
-                    case 3:
+                    case 4:
                         if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null ){
                             INode outNode = graph.getNodeById(partOfLine[0]);
                             INode targetNode = graph.getNodeById(partOfLine[1]);
@@ -95,7 +101,7 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the start node
-                    case 4:
+                    case 5:
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
                         }
@@ -105,14 +111,18 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the end node
-                    case 5:
-                        if(graph.getNodeById(partOfLine[0]) != null){
-                            graph.setEndNode(graph.getNodeById(partOfLine[0]));
-                        }
-                        else{
-                            graph.setErrorMessage("No or invalid end node provided.");
+                    case 6:
+                        if(!graph.exploreAllCheck()){
+                            if(graph.getNodeById(partOfLine[0]) != null){
+                                graph.setEndNode(graph.getNodeById(partOfLine[0]));
+                            }
+                            else{
+                                graph.setErrorMessage("No or invalid end node provided.");
+                            }
+                            break;
                         }
                         break;
+
                 }
             }
         } catch (IOException e) {

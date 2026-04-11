@@ -55,14 +55,14 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
             visitedNodes.add(currentNode);
             currentNode.setVisited(true);
             //Check if it is the end node, if so finish the traversal.
-            if(currentNode.equals(endNode)){
+            if(currentNode.equals(endNode) && !graph.exploreAllCheck()){
                 dataStructureVisualisation = priorityQueue.toString();
                 hasFinished = true;
                 return finishingMessage(currentNode);
             }
             //Get all neighbouring nodes and return a visit step.
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), priorityQueue.toString(),null, visitedNodes.toString());
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), priorityQueue.toString(),null, visitedNodes);
         }
         //Check if there are any more neighbours and for each neighbour compare the distance of the neighbouring node against the distance of the current node + weight.
         if(neighbouringNodes.hasNext()){
@@ -75,15 +75,21 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
                 neighbour.setParent(currentNode);
                 priorityQueue.add(neighbour);
                 //Return step of relax edge type.
-                return new TraversalStep(TypeOfStep.RELAX_EDGE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "Better path found so updating distance to " + newDistance + " and parent to " + currentNode, priorityQueue.toString(), null, visitedNodes.toString());
+                return new TraversalStep(TypeOfStep.RELAX_EDGE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "Better path found so updating distance to " + newDistance + " and parent to " + currentNode, priorityQueue.toString(), null, visitedNodes);
             }
             //If there was no update to the distance return no update step informing that the path was not changed.
             return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, neighbour, graph.getEdge(currentNode,neighbour), "No better path found therefore no update.", null, null, null);
         }
         //Checks if there is no more nodes in the queue and the end node has not been checked, if so returns a failed message.
-        if(priorityQueue.isEmpty() && !endNode.isVisited()){
-            hasFinished = true;
-            return failedMessage();
+        if(priorityQueue.isEmpty()){
+            if(!graph.exploreAllCheck() && !endNode.isVisited()){
+                hasFinished = true;
+                return failedMessage();
+            }
+            else{
+                endNode = currentNode;
+                return allConnectedNodesVisitedMessage(currentNode);
+            }
         }
         //Set neighbours to null after the iterator goes through all neighbours and go through the method again.
         neighbouringNodes = null;

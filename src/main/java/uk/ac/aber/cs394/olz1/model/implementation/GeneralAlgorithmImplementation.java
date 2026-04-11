@@ -29,7 +29,7 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Start type, the start node and a message.
      */
     protected TraversalStep startingMessage(){
-        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId() + ". Target is: " + endNode, null,null, visitedNodes.toString());
+        return new TraversalStep(TypeOfStep.START, startNode, null, null, "Started Graph Traversal at Node: " + startNode.getId() + ". Target is: " + endNode, null,null, visitedNodes);
     }
 
     /**
@@ -38,16 +38,19 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
      * @return TraversalStep with the Finish type, the current node which should be the final one and a message.
      */
     protected TraversalStep finishingMessage(INode currentNode){
-        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes.toString());
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes);
     }
 
+    protected TraversalStep allConnectedNodesVisitedMessage(INode currentNode){
+        return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This is the last connected node so all possible nodes have been explored.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes);
+    }
     /**
      * The failMessage returns a message informing the user there is no path between start and end node,
      * this finishes the traversal without finding a path and will be general to all algorithm implementations.
      * @return TraversalStep with the FINISH type and a message informing that the node is unreachable.
      */
     protected TraversalStep failedMessage(){
-        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.", null,null, visitedNodes.toString());
+        return new TraversalStep(TypeOfStep.FINISH, null,  endNode, null, "No path between start node and target node has been found.", null,null, visitedNodes);
     }
 
     /**

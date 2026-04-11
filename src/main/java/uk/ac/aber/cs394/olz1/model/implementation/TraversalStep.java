@@ -19,7 +19,7 @@ public class TraversalStep {
     public final String message;
     public final String dataStructure;
     public final ArrayList<INode> path;
-    public final String visitedNodes;
+    public final ArrayList<INode> visitedNodes;
 
 
     /**
@@ -34,7 +34,7 @@ public class TraversalStep {
      * @param path is an arraylist that has all the parent nodes to the end node in order from end node to parent node.
      **/
 
-    public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message, String dataStructure, ArrayList<INode> path, String visitedNodes) {
+    public TraversalStep(TypeOfStep type, INode current, INode target, IEdge edge, String message, String dataStructure, ArrayList<INode> path, ArrayList<INode> visitedNodes) {
         this.type = type;
         this.current = current;
         this.target = target;
@@ -59,5 +59,5 @@ public class TraversalStep {
 
     public ArrayList<INode> getPath(){return this.path;}
 
-    public String getVisitedNodes(){return this.visitedNodes;}
+    public ArrayList<INode> getVisitedNodes(){return this.visitedNodes;}
 }

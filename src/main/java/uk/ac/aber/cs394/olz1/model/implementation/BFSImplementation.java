@@ -68,14 +68,14 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         if(neighbouringNodes == null){
             currentNode = queue.poll();
             visitedNodes.add(currentNode);
-            if(currentNode.equals(endNode)){
+            if(currentNode.equals(endNode) && !graph.exploreAllCheck()){
                 dataStructureVisualisation = queue.toString();
                 hasFinished = true;
                 return finishingMessage(currentNode);
             }
             neighbouringNodes = graph.getNeighbours(currentNode).iterator();
 
-            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), queue.toString(),null, visitedNodes.toString());
+            return new TraversalStep(TypeOfStep.VISIT, currentNode, null, null, "At " + currentNode.getId() + " the possible nodes to visit are: " + graph.getNeighbours(currentNode), queue.toString(),null, visitedNodes);
         }
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour, marks it as visited and
@@ -88,7 +88,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               nextNode.setVisited(true);
               queue.add(nextNode);
               nextNode.setParent(currentNode);
-              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes.toString());
+              return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes);
           }
             //This returns a new step to inform of no changes if a node has already been visited but there is another outgoing edge to it.
             return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, nextNode, graph.getEdge(currentNode,nextNode), "Node " + nextNode + " has already been visited so no update needed.", null, null, null);
@@ -96,9 +96,15 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         /*
         If there is no path to explore to reach end node from current node return the fail message
          */
-        if(queue.isEmpty() && !endNode.isVisited()){
-            hasFinished = true;
-            return failedMessage();
+        if(queue.isEmpty()){
+            if(!graph.exploreAllCheck() && !endNode.isVisited()){
+                hasFinished = true;
+                return failedMessage();
+            }
+            else{
+                endNode = currentNode;
+                return allConnectedNodesVisitedMessage(currentNode);
+            }
         }
         /*
         If there is no more neighbours for that node set the iterator to null so that nextStep() is called again and

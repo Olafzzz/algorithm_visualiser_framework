@@ -104,5 +104,16 @@ public interface IGraph {
      */
     boolean isDirected();
 
+    /**
+     *Indicator if the graph file is set to explore all nodes (true) or find a path between two nodes (false)
+     * @param exploreAll is the boolean to indicate what graph traversal will occur.
+     */
+    void setExploreAll(boolean exploreAll);
+
+    /**
+     * @return exploreAll to check what traversal to do.
+     */
+    boolean exploreAllCheck();
+
 
 }

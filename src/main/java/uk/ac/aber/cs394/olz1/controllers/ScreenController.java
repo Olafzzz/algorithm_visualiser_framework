@@ -289,7 +289,7 @@ public class ScreenController {
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
                 stepMessage.setText(step.getMessage());
-                visitedNodes.setText(step.getVisitedNodes());
+                visitedNodes.setText(step.getVisitedNodes().toString());
                 previousNode = step.getCurrent();
                 break;
             //Check edge step unmarks previous edges and nodes and marks the neighbour node that is possible to visit as
@@ -315,7 +315,7 @@ public class ScreenController {
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
-                visitedNodes.setText(step.getVisitedNodes());
+                visitedNodes.setText(step.getVisitedNodes().toString());
 
                 stepMessage.setText(step.getMessage());
                 break;
@@ -338,7 +338,7 @@ public class ScreenController {
 
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
-                visitedNodes.setText(step.getVisitedNodes());
+                visitedNodes.setText(step.getVisitedNodes().toString());
 
                 break;
             //Used for Dijkstra only to showcase the updating of distance and parent between nodes.
@@ -360,7 +360,7 @@ public class ScreenController {
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
-                visitedNodes.setText(step.getVisitedNodes());
+                visitedNodes.setText(step.getVisitedNodes().toString());
                 stepMessage.setText(step.getMessage());
                 break;
             //Used to show that there is no update happening to the node whether that is the node not being visited as it already has been
@@ -413,9 +413,12 @@ public class ScreenController {
 
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
-                visitedNodes.setText(step.getVisitedNodes());
-                if(step.getCurrent() != null){
+                visitedNodes.setText(step.getVisitedNodes().toString());
+                if(step.getCurrent() != null && !graph.exploreAllCheck()){
                     finalPathRepresentation(step.getPath());
+                }
+                if(step.getCurrent() != null && graph.exploreAllCheck()){
+                    fullTraversalRepresenation(step.getVisitedNodes());
                 }
                 break;
         }
@@ -454,4 +457,21 @@ public class ScreenController {
         }
     }
 
+    public void fullTraversalRepresenation(ArrayList<INode> allVisitedNodes){
+        finishedPath.setText(allVisitedNodes.toString());
+        for(INode node: allVisitedNodes){
+            if(node.isVisited()){
+                graphRenderer.markCurrentNode(node);
+                markedNodes.add(node);
+            }
+            if(node.getParent() != null){
+                graphRenderer.markCurrentEdge(graph.getEdge(node.getParent(),node));
+                markedEdges.add(graph.getEdge(node.getParent(),node));
+                if(graph.getEdge(node, node.getParent()) != null){
+                    graphRenderer.markCurrentEdge(graph.getEdge(node, node.getParent()));
+                    markedEdges.add(graph.getEdge(node,node.getParent()));
+                }
+            }
+        }
+    }
 }

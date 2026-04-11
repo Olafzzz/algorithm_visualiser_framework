@@ -23,6 +23,8 @@ public class Graph implements IGraph {
     String errorMessage = null;
 
     boolean directed = false;
+
+    boolean exploreAll = false;
     /**
      * Adds a node to the hashmap if the node doesn't exist already
      * The ArrayList is a space where all the edges will be stored for that node
@@ -127,4 +129,10 @@ public class Graph implements IGraph {
 
     @Override
     public boolean isDirected(){return this.directed;}
+
+    @Override
+    public void setExploreAll(boolean exploreAll){this.exploreAll = exploreAll;}
+
+    @Override
+    public boolean exploreAllCheck(){return this.exploreAll;}
 }
