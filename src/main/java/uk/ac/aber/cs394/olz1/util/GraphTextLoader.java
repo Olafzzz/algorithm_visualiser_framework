@@ -51,7 +51,7 @@ public class GraphTextLoader {
                     //Checks whether the graph is directional("Y") or not ("N") if not marked with either of those return error.
                     case 1:
                         String directed = partOfLine[0];
-                        directed.toUpperCase();
+                        directed = directed.toUpperCase();
                         if(directed.equals("Y")) {
                             graph.setDirected(true);
                         }
@@ -66,6 +66,9 @@ public class GraphTextLoader {
                     case 2:
                         if(partOfLine[0].equals("1")){
                             graph.setExploreAll(true);
+                        }
+                        if(!partOfLine[0].equals("0") && !partOfLine[0].equals("1")){
+                            graph.setErrorMessage("Invalid file, no indication whether pathfinding or exploring all nodes selected");
                         }
                         break;
                     //Adding nodes to the graph
@@ -116,9 +119,6 @@ public class GraphTextLoader {
                             if(graph.getNodeById(partOfLine[0]) != null){
                                 graph.setEndNode(graph.getNodeById(partOfLine[0]));
                             }
-                            else{
-                                graph.setErrorMessage("No or invalid end node provided.");
-                            }
                             break;
                         }
                         break;
@@ -127,6 +127,11 @@ public class GraphTextLoader {
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+        if(!graph.exploreAllCheck() && graph.getErrorMessage()==null){
+            if(graph.getEndNode() == null){
+                graph.setErrorMessage("No or invalid end node provided for pathfinding.");
+            }
         }
         //Returns the graph
         return graph;
