@@ -39,15 +39,7 @@ public class GraphRenderer {
         graphPane.getChildren().clear();
         nodes = new ArrayList<>(graph.getNodes());
         edges = new ArrayList<>(graph.getEdges());
-        for(IEdge edge: edges){
-            Line line = new Line();
-            line.setStartX(edge.getSource().getX());
-            line.setStartY(edge.getSource().getY());
-            line.setEndX(edge.getTarget().getX());
-            line.setEndY(edge.getTarget().getY());
-            edgeLines.put(edge, line);
-            graphPane.getChildren().add(line);
-        }
+
         for(INode node: nodes){
             Text text = new Text();
             Circle circle = new Circle(node.getX(), node.getY(), 20);
@@ -60,6 +52,9 @@ public class GraphRenderer {
             nodeCircles.put(node, circle);
             graphPane.getChildren().add(circle);
             graphPane.getChildren().add(text);
+        }
+        for(IEdge edge: edges){
+            drawEdge(edge, graphPane, graph.isDirected());
         }
     }
 
@@ -154,6 +149,43 @@ public class GraphRenderer {
     public void removeWeight(Pane graphPane){
         for(Text weight : listOfWeights){
             graphPane.getChildren().remove(weight);
+        }
+    }
+
+    /**
+     * Method used to draw the edge lines between two nodes from edge points of each circle.
+     * @param edge is the edge we want to draw.
+     * @param graphPane is the pane where the line will be drawn in.
+     * @param directed is the boolean that indicates if the graph is directed
+     */
+    public void drawEdge(IEdge edge, Pane graphPane, boolean directed){
+        double x1 = edge.getSource().getX();
+        double y1 = edge.getSource().getY();
+        double x2 = edge.getTarget().getX();
+        double y2 = edge.getTarget().getY();
+        double radius = 20;
+        //Work out the distance between both sets of co-ordinates using Pythagoras theorem.
+        double distance = Math.sqrt(Math.pow((x2 - x1),2)+Math.pow((y2-y1),2));
+        //Work out the unit vector for both x and y in order to get the direction of the line.
+        double unitVX = (x2-x1)/distance;
+        double unitVY = (y2-y1)/distance;
+        //Calculate where the edge point lies for both circles.
+        double edgePointX1 = x1 + (radius * unitVX);
+        double edgePointY1 = y1 + (radius * unitVY);
+        double edgePointX2 = x2 - (radius * unitVX);
+        double edgePointY2 = y2 - (radius * unitVY);
+        //Draw a line between those 2 sets of points
+        Line line = new Line();
+        line.setStartX(edgePointX1);
+        line.setStartY(edgePointY1);
+        line.setEndX(edgePointX2);
+        line.setEndY(edgePointY2);
+        edgeLines.put(edge, line);
+        graphPane.getChildren().add(line);
+        //If the graph is directed draw circles at the end near the target node to indicate direction.
+        if(directed){
+            Circle circle = new Circle(edgePointX2, edgePointY2, 3);
+            graphPane.getChildren().add(circle);
         }
     }
 }
