@@ -87,11 +87,14 @@ public class GraphTextLoader {
 
                     //Adding edges to the graph
                     case 4:
+                        if(graph.getNodes().isEmpty() && graph.getErrorMessage()==null ){
+                            graph.setErrorMessage("Missing line: No nodes provided.");
+                        }
                         if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null ){
                             INode outNode = graph.getNodeById(partOfLine[0]);
                             INode targetNode = graph.getNodeById(partOfLine[1]);
                             double edgeWeight = Double.parseDouble(partOfLine[2]);
-                            if(edgeWeight < 0){
+                            if(edgeWeight < 0 && graph.getErrorMessage() == null){
                                 graph.setErrorMessage("Edge weights cannot be negative.");
                             }
                             if(graph.getEdge(outNode, targetNode) == null){
@@ -103,17 +106,20 @@ public class GraphTextLoader {
                                 }
                             }
                         }
-                        else{
+                        else if(graph.getErrorMessage() == null){
                             graph.setErrorMessage("Invalid edges in text file.");
                         }
                         break;
 
                     //Setting the start node
                     case 5:
+                        if(graph.getEdges().isEmpty() && graph.getErrorMessage()==null ){
+                            graph.setErrorMessage("Missing line: No edges provided.");
+                        }
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
                         }
-                        else{
+                        else if(graph.getErrorMessage() == null){
                             graph.setErrorMessage("Invalid start node provided.");
                         }
                         break;
@@ -124,7 +130,7 @@ public class GraphTextLoader {
                             if(graph.getNodeById(partOfLine[0]) != null){
                                 graph.setEndNode(graph.getNodeById(partOfLine[0]));
                             }
-                            else{
+                            else if(graph.getErrorMessage() == null){
                                 graph.setErrorMessage("Invalid end node provided.");
                             }
                             break;
@@ -141,12 +147,6 @@ public class GraphTextLoader {
         }
         if(!traversalSelected && graph.getErrorMessage()==null ){
             graph.setErrorMessage("Missing line: No traversal mode selected.");
-        }
-        if(graph.getNodes() == null && graph.getErrorMessage()==null ){
-            graph.setErrorMessage("Missing line: No nodes provided.");
-        }
-        if(graph.getEdges() == null && graph.getErrorMessage()==null ){
-            graph.setErrorMessage("Missing line: No edges provided.");
         }
         if(graph.getStartNode() == null && graph.getErrorMessage()==null){
             graph.setErrorMessage("Missing line: No indication of start node.");
