@@ -169,7 +169,7 @@ public class GraphRenderer {
         //Work out the unit vector for both x and y in order to get the direction of the line.
         double unitVX = (x2-x1)/distance;
         double unitVY = (y2-y1)/distance;
-        //Calculate where the edge point lies for both circles.
+        //Calculate where the edge point lies for both circles by calculating the offset from the radius.
         double edgePointX1 = x1 + (radius * unitVX);
         double edgePointY1 = y1 + (radius * unitVY);
         double edgePointX2 = x2 - (radius * unitVX);
