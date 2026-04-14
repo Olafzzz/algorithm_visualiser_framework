@@ -10,8 +10,7 @@ D 50 200
 #Edges(Outgoing Node, Target Node, Weight) 
 A B 2 
 A C 1 
-B C 3 
-
+B C 3
 #Start Node 
 A 
 #Goal Node 
