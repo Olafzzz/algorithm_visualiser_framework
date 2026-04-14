@@ -13,6 +13,8 @@ import java.io.*;
  * Class used to create a graph from a text file with a specific format provided
  */
 public class GraphTextLoader {
+    private boolean traversalSelected = false;
+    private boolean directedSelected = false;
 
     /**
      * Method that loads in the graph having provided the file path.
@@ -54,6 +56,7 @@ public class GraphTextLoader {
                         directed = directed.toUpperCase();
                         if(directed.equals("Y")) {
                             graph.setDirected(true);
+
                         }
                         else if (directed.equals("N")) {
                             graph.setDirected(false);
@@ -61,6 +64,7 @@ public class GraphTextLoader {
                         else{
                             graph.setErrorMessage("Invalid file format provided, no indication whether the graph is directed or not.");
                         }
+                        directedSelected = true;
                         break;
 
                     case 2:
@@ -68,8 +72,9 @@ public class GraphTextLoader {
                             graph.setExploreAll(true);
                         }
                         if(!partOfLine[0].equals("0") && !partOfLine[0].equals("1")){
-                            graph.setErrorMessage("Invalid file, no indication whether pathfinding or exploring all nodes selected");
+                            graph.setErrorMessage("Invalid file, wrong format of indication whether pathfinding or exploring all nodes selected");
                         }
+                        traversalSelected = true;
                         break;
                     //Adding nodes to the graph
                     case 3:
@@ -109,7 +114,7 @@ public class GraphTextLoader {
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
                         }
                         else{
-                            graph.setErrorMessage("No or invalid start node provided.");
+                            graph.setErrorMessage("Invalid start node provided.");
                         }
                         break;
 
@@ -118,6 +123,9 @@ public class GraphTextLoader {
                         if(!graph.exploreAllCheck()){
                             if(graph.getNodeById(partOfLine[0]) != null){
                                 graph.setEndNode(graph.getNodeById(partOfLine[0]));
+                            }
+                            else{
+                                graph.setErrorMessage("Invalid end node provided.");
                             }
                             break;
                         }
@@ -128,9 +136,24 @@ public class GraphTextLoader {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        if(!directedSelected && graph.getErrorMessage()==null){
+            graph.setErrorMessage("Missing Line: No indication of whether the graph is directed or not.");
+        }
+        if(!traversalSelected && graph.getErrorMessage()==null ){
+            graph.setErrorMessage("Missing line: No traversal mode selected.");
+        }
+        if(graph.getNodes() == null && graph.getErrorMessage()==null ){
+            graph.setErrorMessage("Missing line: No nodes provided.");
+        }
+        if(graph.getEdges() == null && graph.getErrorMessage()==null ){
+            graph.setErrorMessage("Missing line: No edges provided.");
+        }
+        if(graph.getStartNode() == null && graph.getErrorMessage()==null){
+            graph.setErrorMessage("Missing line: No indication of start node.");
+        }
         if(!graph.exploreAllCheck() && graph.getErrorMessage()==null){
             if(graph.getEndNode() == null){
-                graph.setErrorMessage("No or invalid end node provided for pathfinding.");
+                graph.setErrorMessage("Missing line: No end node provided for pathfinding.");
             }
         }
         //Returns the graph

@@ -357,6 +357,7 @@ public class ScreenController {
                     graphRenderer.markCurrentEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
                 }
                 highlightedNode = step.getTarget();
+                graphRenderer.markCurrentNode(step.getCurrent());
                 graphRenderer.highlightPossibleNode(highlightedNode);
                 previousEdge = step.getEdge();
                 dataStructure.setText(step.getDataStructure());
@@ -418,7 +419,7 @@ public class ScreenController {
                     finalPathRepresentation(step.getPath());
                 }
                 if(step.getCurrent() != null && graph.exploreAllCheck()){
-                    fullTraversalRepresenation(step.getVisitedNodes());
+                    fullTraversalRepresentation(step.getVisitedNodes());
                 }
                 break;
         }
@@ -457,7 +458,7 @@ public class ScreenController {
         }
     }
 
-    public void fullTraversalRepresenation(ArrayList<INode> allVisitedNodes){
+    public void fullTraversalRepresentation(ArrayList<INode> allVisitedNodes){
         finishedPath.setText(allVisitedNodes.toString());
         for(INode node: allVisitedNodes){
             if(node.isVisited()){
