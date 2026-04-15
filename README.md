@@ -44,11 +44,16 @@ A<br>
 #Goal Node<br>
 B<br> </p>
 
-<p><strong>Running The Project:</strong><br>
+## Running The Project: 
 The project uses a maven wrapper so it doesn't need a maven version to be locally installed, to run the project
 the user needs to run this command in the terminal in the main folder of the project for windows <br>
 .\mvnw.cmd clean javafx:run <br>
-</p>
+SDK version required - 21 
+
+## Running Tests:
+JUnit tests are located in ./src/test/java/uk.ac.aber.cs394.olz1.model.implementation and test for <br>
+the Node, Edge and Graph constructions as well as specific tests for BFS, DFS and Dijkstra. <br>
+A test table for user tests can be found as a pdf file in .docs/TestTable/TestTable.pdf <br>
 
 ## Known Issues:
 <p><strong>Graph Building:</strong><br>
@@ -56,5 +61,7 @@ If a graph is hard to read try changing the co-ordinates of the nodes to space t
 the circle arrow-head can make the weight hard to read for dijkstra as well as when the graph is not directed the weights can
 get in the way of other weights if all are on one node. 
 </p>
+
+
 
 
