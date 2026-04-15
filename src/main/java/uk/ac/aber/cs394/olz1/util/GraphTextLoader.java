@@ -142,6 +142,7 @@ public class GraphTextLoader {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        //These checks should catch missing lines
         if(!directedSelected && graph.getErrorMessage()==null){
             graph.setErrorMessage("Missing Line: No indication of whether the graph is directed or not.");
         }

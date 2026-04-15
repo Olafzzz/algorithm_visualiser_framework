@@ -11,6 +11,7 @@ public class Edge implements IEdge {
     INode source;
     INode target;
     double weight;
+    boolean weightVisualised;
 
     /**
      * Constructor for the edge class
@@ -41,4 +42,10 @@ public class Edge implements IEdge {
 
     @Override
     public String toString(){return this.source.toString() + " -> " + this.target.toString();}
+
+    @Override
+    public void setWeightVisualised(boolean visualised){this.weightVisualised = visualised;}
+
+    @Override
+    public boolean isWeightVisualised(){return this.weightVisualised;}
 }

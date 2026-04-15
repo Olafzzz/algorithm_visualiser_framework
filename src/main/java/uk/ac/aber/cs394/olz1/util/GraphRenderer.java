@@ -5,6 +5,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
@@ -54,7 +56,19 @@ public class GraphRenderer {
             graphPane.getChildren().add(text);
         }
         for(IEdge edge: edges){
-            drawEdge(edge, graphPane, graph.isDirected());
+            ArrayList<Double> edgePoints;
+            edgePoints = getEdgePoints(edge);
+            Line line = new Line();
+            line.setStartX(edgePoints.get(0));
+            line.setStartY(edgePoints.get(1));
+            line.setEndX(edgePoints.get(2));
+            line.setEndY(edgePoints.get(3));
+            edgeLines.put(edge, line);
+            graphPane.getChildren().add(line);
+            if(graph.isDirected()){
+                Circle circle = new Circle(edgePoints.get(2), edgePoints.get(3), 3);
+                graphPane.getChildren().add(circle);
+            }
         }
     }
 
@@ -133,11 +147,28 @@ public class GraphRenderer {
     public void addWeights(Pane graphPane, IGraph graph){
         edges = new ArrayList<>(graph.getEdges());
         for(IEdge edge: edges){
+            ArrayList<Double> edgePoints;
+            edgePoints = getEdgePoints(edge);
             Text weight = new Text();
-            weight.setText(String.valueOf(edge.getWeight()));
-            weight.setX((edge.getTarget().getX() + edge.getSource().getX()) / 2 );
-            weight.setY((edge.getTarget().getY() + edge.getSource().getY()) / 2 );
+            if(!graph.isDirected()){
+                if(!edge.isWeightVisualised()){
+                    weight.setText(String.valueOf(edge.getWeight()));
+                    weight.setX(edgePoints.get(0));
+                    weight.setY(edgePoints.get(1));
+                    if(graph.getEdge(edge.getTarget(),edge.getSource()) != null){
+                        graph.getEdge(edge.getTarget(),edge.getSource()).setWeightVisualised(true);
+                    }
+                    edge.setWeightVisualised(true);
+                }
+            }
+            else{
+                weight.setText(String.valueOf(edge.getWeight()));
+                weight.setX(edgePoints.get(0));
+                weight.setY(edgePoints.get(1));
+            }
             listOfWeights.add(weight);
+            weight.setFill(Color.PURPLE);
+            weight.setFont(Font.font("Verdana", FontWeight.EXTRA_BOLD, 10));
             graphPane.getChildren().add(weight);
         }
     }
@@ -155,10 +186,9 @@ public class GraphRenderer {
     /**
      * Method used to draw the edge lines between two nodes from edge points of each circle.
      * @param edge is the edge we want to draw.
-     * @param graphPane is the pane where the line will be drawn in.
-     * @param directed is the boolean that indicates if the graph is directed
      */
-    public void drawEdge(IEdge edge, Pane graphPane, boolean directed){
+    public ArrayList<Double> getEdgePoints(IEdge edge){
+        ArrayList<Double> edgePoints = new ArrayList<>();
         double x1 = edge.getSource().getX();
         double y1 = edge.getSource().getY();
         double x2 = edge.getTarget().getX();
@@ -174,18 +204,11 @@ public class GraphRenderer {
         double edgePointY1 = y1 + (radius * unitVY);
         double edgePointX2 = x2 - (radius * unitVX);
         double edgePointY2 = y2 - (radius * unitVY);
-        //Draw a line between those 2 sets of points
-        Line line = new Line();
-        line.setStartX(edgePointX1);
-        line.setStartY(edgePointY1);
-        line.setEndX(edgePointX2);
-        line.setEndY(edgePointY2);
-        edgeLines.put(edge, line);
-        graphPane.getChildren().add(line);
-        //If the graph is directed draw circles at the end near the target node to indicate direction.
-        if(directed){
-            Circle circle = new Circle(edgePointX2, edgePointY2, 3);
-            graphPane.getChildren().add(circle);
-        }
+        //Add edgePoints to array list in order of x1 y1 x2 y2.
+        edgePoints.add(edgePointX1);
+        edgePoints.add(edgePointY1);
+        edgePoints.add(edgePointX2);
+        edgePoints.add(edgePointY2);
+        return edgePoints;
     }
 }

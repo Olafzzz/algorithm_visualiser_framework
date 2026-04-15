@@ -24,5 +24,8 @@ public interface IEdge {
      */
     double getWeight();
 
+    boolean isWeightVisualised();
+
+    void setWeightVisualised(boolean visualised);
 
 }
