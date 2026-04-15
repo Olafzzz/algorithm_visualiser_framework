@@ -44,4 +44,17 @@ A<br>
 #Goal Node<br>
 B<br> </p>
 
-<p><strong>Running The Project:</strong></p><br>
+<p><strong>Running The Project:</strong><br>
+The project uses a maven wrapper so it doesn't need a maven version to be locally installed, to run the project
+the user needs to run this command in the terminal in the main folder of the project for windows <br>
+.\mvnw.cmd clean javafx:run <br>
+</p>
+
+## Known Issues:
+<p><strong>Graph Building:</strong><br>
+If a graph is hard to read try changing the co-ordinates of the nodes to space them apart. Sometimes when the graph is directed 
+the circle arrow-head can make the weight hard to read for dijkstra as well as when the graph is not directed the weights can
+get in the way of other weights if all are on one node. 
+</p>
+
+

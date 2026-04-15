@@ -1,5 +1,5 @@
 #Directed(Y/N)
-N
+Y
 #Pathfinding or Explore all nodes (0/1)
 0
 #Nodes(Node, X co-ordinate, Y co-ordinate)
@@ -11,7 +11,6 @@ D 50 200
 A B 200
 A C 1
 C B 2
-B C 3
 B D 4
 C D 2
 #Start Node 
