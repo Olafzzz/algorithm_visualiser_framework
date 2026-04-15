@@ -11,7 +11,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-
+/**
+ * Class that starts up the stage and sets the fxml file to the screen.
+ */
 public class MainApp extends Application{
     @Override
     public void start(Stage stage) throws IOException {

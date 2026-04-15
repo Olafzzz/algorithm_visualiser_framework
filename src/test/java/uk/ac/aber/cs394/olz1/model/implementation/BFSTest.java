@@ -4,12 +4,10 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.IGraph;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 import uk.ac.aber.cs394.olz1.util.GraphTextLoader;
 
-import java.util.Collection;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,7 +23,7 @@ public class BFSTest {
     static private IGraph createTestGraph(String filepath){
 
         GraphTextLoader loader = new GraphTextLoader();
-        IGraph graph = new Graph();
+        IGraph graph;
         graph = loader.LoadGraph(filepath);
         return graph;
     }
@@ -37,7 +35,8 @@ public class BFSTest {
     @Order(0)
     void testBFSTraversalSuccess(){
         //Get the test graph and initialise the start and end node to null
-        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/GraphTextFileExample.txt");
+
+        IGraph graph = createTestGraph("dev/GraphExampleFiles/GraphTextFileExample.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
@@ -59,24 +58,33 @@ public class BFSTest {
     @Test
     @Order(5)
     void testBFSTraversalFailure(){
-        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/GraphTextFileFailure.txt");
+        IGraph graph = createTestGraph("dev/GraphExampleFiles/ImpossibleGraph.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
         BFSImplementation bfs = new BFSImplementation();
         bfs.start(graph, start, end);
-
-        while(bfs.hasNextStep()){
-            TraversalStep step = bfs.nextStep();
-            System.out.println(step.getMessage());
+        if(!graph.exploreAllCheck()){
+            while(bfs.hasNextStep()){
+                TraversalStep step = bfs.nextStep();
+                System.out.println(step.getMessage());
+            }
+            assertFalse(end.isVisited());
         }
-        assertFalse(end.isVisited());
+        else{
+            assertTrue(end.isVisited());
+            System.out.println("Explore all mode selected");
+        }
+
     }
 
+    /**
+     * Tests if shortest path is visited.
+     */
     @Test
     @Order(10)
     void testBFSTraversalShortest(){
-        IGraph graph = createTestGraph("C:/Users/zajac/Desktop/MAJOR PROJECT/ShortestPath.txt");
+        IGraph graph = createTestGraph("dev/GraphExampleFiles/MoreComplexGraph.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 

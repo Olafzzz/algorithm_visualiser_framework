@@ -41,6 +41,12 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
         return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This node matches target therefore finishing traversal.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes);
     }
 
+    /**
+     * Finishing message to return all needed values of the traversal step for when the graph exploring is set to explore all mode
+     * and all nodes connected have been visited.
+     * @param currentNode which is the last node that has been visited.
+     * @return TraversalStep containing all information for the ScreenController to process.
+     */
     protected TraversalStep allConnectedNodesVisitedMessage(INode currentNode){
         return new TraversalStep(TypeOfStep.FINISH, currentNode, null, null, "Visiting " + currentNode.getId()+ ". This is the last connected node so all possible nodes have been explored.", dataStructureVisualisation, finalPathOfTraversal(), visitedNodes);
     }
@@ -54,10 +60,8 @@ public abstract class GeneralAlgorithmImplementation implements IAlgorithm {
     }
 
     /**
-     * This function takes a map of nodes as keys and their parent nodes as values, this is then used to backtrack
-     * by starting with end node and get the parent of that node until the start node is reached, all of those nodes
-     * are added to an arraylist forming a path from the end node to the start node that is then returned.
-     * @return path is the arraylist containing the path from end node to start node.
+     * The method uses the end node and gets the parent of each node to reconstruct the path of traversal.
+     * @return ArrayList of nodes that is the path of all visited nodes.
      */
     protected ArrayList<INode> finalPathOfTraversal(){
         ArrayList<INode> path = new ArrayList<>();

@@ -415,9 +415,11 @@ public class ScreenController {
                 dataStructure.setText(step.getDataStructure());
                 stepMessage.setText(step.getMessage());
                 visitedNodes.setText(step.getVisitedNodes().toString());
+                //If the path is complete return the pathfinding path
                 if(step.getCurrent() != null && !graph.exploreAllCheck()){
                     finalPathRepresentation(step.getPath());
                 }
+                //If the graph has the explore all mode selected then return the path to all visited nodes.
                 if(step.getCurrent() != null && graph.exploreAllCheck()){
                     fullTraversalRepresentation(step.getVisitedNodes());
                 }
@@ -458,6 +460,10 @@ public class ScreenController {
         }
     }
 
+    /**
+     * Method used to highlight all visited edges and nodes for the explore all mode of the graph.
+     * @param allVisitedNodes is an arraylist of all nodes that have been explored.
+     */
     public void fullTraversalRepresentation(ArrayList<INode> allVisitedNodes){
         finishedPath.setText(allVisitedNodes.toString());
         for(INode node: allVisitedNodes){

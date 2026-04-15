@@ -184,8 +184,10 @@ public class GraphRenderer {
     }
 
     /**
-     * Method used to draw the edge lines between two nodes from edge points of each circle.
-     * @param edge is the edge we want to draw.
+     * Method used to determine the points from the outeredges of each of the nodes so the line is drawn between them but
+     * not through them allowing a circle to be placed at the end to indicate an arrow later on.
+     * @param edge is the edge we want to calculate the edge points for.
+     * @return edgePoints which is an arraylist of the points in the order of (x1, y1, x2, y2)
      */
     public ArrayList<Double> getEdgePoints(IEdge edge){
         ArrayList<Double> edgePoints = new ArrayList<>();

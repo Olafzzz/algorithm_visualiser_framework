@@ -18,6 +18,8 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
      * This method is initialised with a graph, a start node and an end node to give information about the graph
      * that is going to be traversed and at which node the algorithm should start and finish.
      * This method also makes sure to reset any changes made prior.
+     * If the explore all mode is selected the algorithm does not use the end node until the end to mark the last node
+     * that has been visited.
      * Difference between DFS and BFS class is the initalisation of the stack rather than the queue.
      * @param graph is the graph the algorithm is going to traverse
      * @param startNode is the start node that has been declared in the graph file
@@ -41,7 +43,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
 
     /**
      * Method checks if the algorithm has any more steps or if it has finished
-     * @return true if algorithm has more steps to go through
+     * @return true if algorithm has more steps to go through.
      */
     @Override
     public boolean hasNextStep() {
@@ -82,7 +84,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         /*
         Checks if there are any neighbours left, if so it makes the nextNode the next neighbour and
         adds it to the stack. This returns the information that the edge has been checked and informs which node is
-        added to the stack. Marks the node as visited.
+        added to the stack. Marks the node as visited. Sets the currentNode as the parent of the next node.
         */
         if(neighbouringNodes.hasNext()) {
             INode nextNode = neighbouringNodes.next();
@@ -96,7 +98,9 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, nextNode, graph.getEdge(currentNode,nextNode), "Node " + nextNode + " has already been visited so no update needed.", null, null, null);
         }
         /*
-        If there is no path to explore to reach end node from current node return the fail message
+        Checks if there is no more nodes in the Stack and the end node has not been checked, if so returns a failed message. Only for pathfinding.
+        If explore all mode selected then when the final node is reached and no more are reachable make the endNode the current node and return the special
+        message for all connected nodes visited.
          */
         if(stack.isEmpty()){
             if(!graph.exploreAllCheck() && !endNode.isVisited()){
@@ -105,6 +109,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             }
             else{
                 endNode = currentNode;
+                hasFinished = true;
                 return allConnectedNodesVisitedMessage(currentNode);
             }
         }

@@ -24,8 +24,16 @@ public interface IEdge {
      */
     double getWeight();
 
+    /**
+     * Gets the weight visualised boolean of the edge in order to determine if the weight has been visualised.
+     * @return boolean weightVisualised (true if visualised)
+     */
     boolean isWeightVisualised();
 
+    /**
+     * Sets if weightVisualised boolean of the edge to true or false. (Originally false)
+     * @param visualised either true or false to determine if the weight has been visualised.
+     */
     void setWeightVisualised(boolean visualised);
 
 }
