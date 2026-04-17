@@ -38,7 +38,6 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
-        System.out.println("Visualisation of Dfs started");
     }
 
     /**
@@ -109,6 +108,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
             }
             else{
                 endNode = currentNode;
+                dataStructureVisualisation = stack.toString();
                 hasFinished = true;
                 return allConnectedNodesVisitedMessage(currentNode);
             }

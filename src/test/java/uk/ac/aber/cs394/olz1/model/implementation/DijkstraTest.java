@@ -24,77 +24,161 @@ public class DijkstraTest {
         graph = loader.LoadGraph(filepath);
         return graph;
     }
-    
+
+    /**
+     * Test to test that Dijkstra can be initialised.
+     */
     @Test
     @Order(0)
-    void testDijkstraTraversalSuccess(){
-        
+    void initialisationOfDijkstra(){
         //Get the test graph and initialise the start and end node to null
-
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/GraphTextFileExample.txt");
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/DijkstraShortestPathTestFile.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
-        //Initialise the dfs
+        //Initialise Dijkstra
         DijkstraImplementation dijkstra = new DijkstraImplementation();
         dijkstra.start(graph, start, end);
 
-        //As no button is being pressed to step through loop through the bfs until it has no next step to simulate user stepping through
+        //Run next step once to mark it as started.
+        dijkstra.nextStep();
+
+        assertTrue(dijkstra.hasStarted);
+    }
+
+    /**
+     * Test to test the Dijkstra traversal on a directed graph.
+     * Although A to B edge exists it's weight is higher than A->C then C->B so correct traversal should be A->C->B.
+     */
+    @Test
+    @Order(5)
+    void testDijkstraTraversalShortest(){
+        //Get the test graph and initialise the start and end node to null
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/DijkstraShortestPathTestFile.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        //Initialise Dijkstra
+        DijkstraImplementation dijkstra = new DijkstraImplementation();
+        dijkstra.start(graph, start, end);
+
+        //As no button is being pressed to step through loop through the dijkstra until it has no next step to simulate user stepping through
+        String finalPath = "";
         while(dijkstra.hasNextStep()){
             TraversalStep step = dijkstra.nextStep();
-            System.out.println(step.getMessage());
+            if(step.getPath() != null){
+                finalPath = step.getPath().reversed().toString();
+            }
         }
-        assertTrue(end.isVisited());
+        assertEquals("[A, C, B]", finalPath);
     }
 
     /**
      * Test to check how the search responds to no path between start and end node exists.
      */
     @Test
-    @Order(5)
+    @Order(10)
     void testDijkstraTraversalFailure(){
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/ImpossibleGraph.txt");
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/UnreachableEndNodePathfinding.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
+        //Initialise Dijkstra
         DijkstraImplementation dijkstra = new DijkstraImplementation();
         dijkstra.start(graph, start, end);
-        if(!graph.exploreAllCheck()){
-            while(dijkstra.hasNextStep()){
-                TraversalStep step = dijkstra.nextStep();
-                System.out.println(step.getMessage());
-            }
-            assertFalse(end.isVisited());
+
+        //As no button is being pressed to step through loop through dijkstra traversal until it has no next step to simulate user stepping through
+        while(dijkstra.hasNextStep()){
+            dijkstra.nextStep();
         }
-        else{
-            assertTrue(end.isVisited());
-            System.out.println("Explore all mode selected");
-        }
+
+        assertFalse(end.isVisited());
 
     }
 
     /**
-     * Tests if shortest path is visited.
-     * Works as A is connected to B but the weight of the edge is larger than A to C then C to B. Checks if path returned is A C B.
+     * Test to test the Dijkstra traversal on a directed graph.
+     * Although A to B edge exists it's weight is higher than A->C then C->B but there is no edge between C and B therefore A->B is forced.
      */
     @Test
-    @Order(10)
-    void testDijkstraTraversalShortest(){
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/GraphTextFileExample.txt");
+    @Order(15)
+    void testDijkstraTraversalShortestDirected(){
+        //Get the test graph and initialise the start and end node to null
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/DijkstraShortestDirectedFile.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
+        //Initialise Dijkstra
         DijkstraImplementation dijkstra = new DijkstraImplementation();
         dijkstra.start(graph, start, end);
+
+        //As no button is being pressed to step through loop through the dijkstra until it has no next step to simulate user stepping through
         String finalPath = "";
         while(dijkstra.hasNextStep()){
             TraversalStep step = dijkstra.nextStep();
-            System.out.println(step.getMessage());
             if(step.getPath() != null){
                 finalPath = step.getPath().reversed().toString();
             }
         }
+        assertEquals("[A, B]", finalPath);
+    }
+
+    /**
+     * Tests to see if the algorithm finds the shortest path on an undirected graph.
+     * Same graph structure as for the first test but the edges are now undirected so C is reachable from B.
+     */
+    @Test
+    @Order(20)
+    void testDijkstraTraversalShortestUndirected(){
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/DijkstraShortestUndirectedFile.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        //Initialise Dijkstra
+        DijkstraImplementation dijkstra = new DijkstraImplementation();
+        dijkstra.start(graph, start, end);
+
+        //As no button is being pressed to step through loop through the dijkstra until it has no next step to simulate user stepping through
+        String finalPath = "";
+        while(dijkstra.hasNextStep()){
+            TraversalStep step = dijkstra.nextStep();
+            if(step.getPath() != null){
+                finalPath = step.getPath().reversed().toString();
+            }
+        }
+        //There now is an edge between C and B as graph is undirected therefore for correct Dijkstra implementation the path will be A->C->B.
         assertEquals("[A, C, B]", finalPath);
+    }
+
+    /**
+     * Test to check all nodes get visited when explore nodes is checked
+     * For the file attached the nodes are A B C D and the graph is undirected. All nodes are reachable.
+     */
+    @Test
+    @Order(25)
+    void testDijkstraTraversalExploreAll() {
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/ExploreAllNodesTest.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        //Initialise Dijkstra
+        DijkstraImplementation dijkstra = new DijkstraImplementation();
+        dijkstra.start(graph, start, end);
+
+        //As no button is being pressed to step through loop through the dijkstra until it has no next step to simulate user stepping through
+
+        while(dijkstra.hasNextStep()){
+            dijkstra.nextStep();
+        }
+        //Assume all nodes have been visited
+        boolean allVisited = true;
+        //Go through all the nodes in the graph if any left unvisited mark allVisited as false
+        for(INode node: graph.getNodes()){
+            if(!node.isVisited()){
+                allVisited = false;
+            }
+        }
+        assertTrue(allVisited);
     }
 
 }

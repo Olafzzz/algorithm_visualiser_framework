@@ -36,7 +36,6 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
-        System.out.println("Visualisation of bfs started");
     }
 
     /**
@@ -107,6 +106,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
             }
             else{
                 endNode = currentNode;
+                dataStructureVisualisation = queue.toString();
                 hasFinished = true;
                 return allConnectedNodesVisitedMessage(currentNode);
             }

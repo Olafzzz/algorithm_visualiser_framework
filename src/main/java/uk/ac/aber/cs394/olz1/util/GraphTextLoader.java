@@ -48,7 +48,7 @@ public class GraphTextLoader {
                 switch(partOfFile){
                     //Checks if any of the lines start with hashtags if not it's clear that the format is wrong and returns the error message.
                     case 0:
-                        graph.setErrorMessage("Invalid file format provided");
+                        graph.setErrorMessage("Invalid file format provided.");
                         break;
                     //Checks whether the graph is directional("Y") or not ("N") if not marked with either of those return error.
                     case 1:
@@ -72,49 +72,60 @@ public class GraphTextLoader {
                             graph.setExploreAll(true);
                         }
                         if(!partOfLine[0].equals("0") && !partOfLine[0].equals("1")){
-                            graph.setErrorMessage("Invalid file, wrong format of indication whether pathfinding or exploring all nodes selected");
+                            graph.setErrorMessage("Invalid file, wrong format of indication whether pathfinding or exploring all nodes selected.");
                         }
                         traversalSelected = true;
                         break;
                     //Adding nodes to the graph
                     case 3:
-                        String id = partOfLine[0];
-                        double x = Double.parseDouble(partOfLine[1]);
-                        double y = Double.parseDouble(partOfLine[2]);
-                        INode node = new Node(id, x, y);
-                        graph.addNode(node);
+                        if(partOfLine.length == 3){
+                            String id = partOfLine[0];
+                            double x = Double.parseDouble(partOfLine[1]);
+                            double y = Double.parseDouble(partOfLine[2]);
+                            INode node = new Node(id, x, y);
+                            graph.addNode(node);
+                        }
+                        else if(graph.getErrorMessage() == null){
+                            graph.setErrorMessage("Invalid Node(s): Missing Node Components");
+                        }
                         break;
 
                     //Adding edges to the graph
                     case 4:
                         if(graph.getNodes().isEmpty() && graph.getErrorMessage()==null ){
-                            graph.setErrorMessage("Missing line: No nodes provided.");
+                            graph.setErrorMessage("Missing line(s): No nodes provided.");
                         }
-                        if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null ){
-                            INode outNode = graph.getNodeById(partOfLine[0]);
-                            INode targetNode = graph.getNodeById(partOfLine[1]);
-                            double edgeWeight = Double.parseDouble(partOfLine[2]);
-                            if(edgeWeight < 0 && graph.getErrorMessage() == null){
-                                graph.setErrorMessage("Edge weights cannot be negative.");
-                            }
-                            if(graph.getEdge(outNode, targetNode) == null){
-                                IEdge edge = new Edge(outNode, targetNode, edgeWeight);
-                                graph.addEdge(edge);
-                                if(!graph.isDirected() && graph.getEdge(targetNode, outNode) == null){
-                                    IEdge oppositeEdge = new Edge(targetNode, outNode, edgeWeight);
-                                    graph.addEdge(oppositeEdge);
+                        if(partOfLine.length == 3){
+                            if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null){
+                                INode outNode = graph.getNodeById(partOfLine[0]);
+                                INode targetNode = graph.getNodeById(partOfLine[1]);
+                                double edgeWeight = Double.parseDouble(partOfLine[2]);
+                                if(edgeWeight < 0 && graph.getErrorMessage() == null){
+                                    graph.setErrorMessage("Edge weights cannot be negative.");
+
                                 }
+                                if(graph.getEdge(outNode, targetNode) == null){
+                                    IEdge edge = new Edge(outNode, targetNode, edgeWeight);
+                                    graph.addEdge(edge);
+                                    if(!graph.isDirected() && graph.getEdge(targetNode, outNode) == null){
+                                        IEdge oppositeEdge = new Edge(targetNode, outNode, edgeWeight);
+                                        graph.addEdge(oppositeEdge);
+                                    }
+                                }
+                            }
+                            else if(graph.getErrorMessage() == null){
+                                graph.setErrorMessage("Invalid Edge(s): Edge connects non existent node(s).");
                             }
                         }
                         else if(graph.getErrorMessage() == null){
-                            graph.setErrorMessage("Invalid edges in text file.");
+                            graph.setErrorMessage("Invalid Edge(s): Missing Edge Components");
                         }
                         break;
 
                     //Setting the start node
                     case 5:
                         if(graph.getEdges().isEmpty() && graph.getErrorMessage()==null ){
-                            graph.setErrorMessage("Missing line: No edges provided.");
+                            graph.setErrorMessage("Missing line(s): No edges provided.");
                         }
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
@@ -144,7 +155,7 @@ public class GraphTextLoader {
         }
         //These checks should catch missing lines
         if(!directedSelected && graph.getErrorMessage()==null){
-            graph.setErrorMessage("Missing Line: No indication of whether the graph is directed or not.");
+            graph.setErrorMessage("Missing line: No indication of whether the graph is directed or not.");
         }
         if(!traversalSelected && graph.getErrorMessage()==null ){
             graph.setErrorMessage("Missing line: No traversal mode selected.");

@@ -45,7 +45,6 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
             }
         }
         startNode.setDistance(0);
-        System.out.println("Visualisation of Dijkstra started");
     }
 
     /**
@@ -118,6 +117,7 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
             }
             else{
                 endNode = currentNode;
+                dataStructureVisualisation = priorityQueue.toString();
                 hasFinished = true;
                 return allConnectedNodesVisitedMessage(currentNode);
             }

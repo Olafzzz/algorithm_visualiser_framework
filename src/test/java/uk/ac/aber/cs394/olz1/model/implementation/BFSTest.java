@@ -29,14 +29,34 @@ public class BFSTest {
     }
 
     /**
-     * Test to test the bfs traversal
+     * Test to test that bfs can be initialised.
      */
     @Test
     @Order(0)
-    void testBFSTraversalSuccess(){
+    void initialisationOfBFS(){
         //Get the test graph and initialise the start and end node to null
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/BFS_DFS_Shortest_Path_Directed.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
 
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/GraphTextFileExample.txt");
+        //Initialise the bfs
+        BFSImplementation bfs = new BFSImplementation();
+        bfs.start(graph, start, end);
+
+        //Run next step once to mark it as started.
+        bfs.nextStep();
+
+        assertTrue(bfs.hasStarted);
+    }
+
+    /**
+     * Test to test the bfs traversal on a directed graph.
+     */
+    @Test
+    @Order(5)
+    void testBFSTraversalShortestDirected(){
+        //Get the test graph and initialise the start and end node to null
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/BFS_DFS_Shortest_Path_Directed.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
@@ -45,46 +65,71 @@ public class BFSTest {
         bfs.start(graph, start, end);
 
         //As no button is being pressed to step through loop through the bfs until it has no next step to simulate user stepping through
+        String finalPath = "";
         while(bfs.hasNextStep()){
             TraversalStep step = bfs.nextStep();
-            System.out.println(step.getMessage());
+            if(step.getPath() != null){
+                finalPath = step.getPath().reversed().toString();
+            }
         }
-        assertTrue(end.isVisited());
+        assertEquals("[A, D, C]", finalPath);
     }
 
     /**
      * Test to check how the search responds to no path between start and end node exists.
      */
     @Test
-    @Order(5)
+    @Order(10)
     void testBFSTraversalFailure(){
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/ImpossibleGraph.txt");
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/UnreachableEndNodePathfinding.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
         BFSImplementation bfs = new BFSImplementation();
         bfs.start(graph, start, end);
+
         if(!graph.exploreAllCheck()){
             while(bfs.hasNextStep()){
-                TraversalStep step = bfs.nextStep();
-                System.out.println(step.getMessage());
+                bfs.nextStep();
             }
             assertFalse(end.isVisited());
-        }
-        else{
-            assertTrue(end.isVisited());
-            System.out.println("Explore all mode selected");
         }
 
     }
 
     /**
-     * Tests if shortest path is visited.
+     * Tests to see if the algorithm finds the shortest path on an undirected graph.
+     * Same graph structure as for the first test but the edges are now undirected so C is reachable from B.
      */
     @Test
-    @Order(10)
-    void testBFSTraversalShortest(){
-        IGraph graph = createTestGraph("dev/GraphExampleFiles/MoreComplexGraph.txt");
+    @Order(15)
+    void testBFSTraversalShortestUndirected(){
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/BFS_DFS_Shortest_Path_Undirected.txt");
+        INode start = graph.getStartNode();
+        INode end = graph.getEndNode();
+
+        BFSImplementation bfs = new BFSImplementation();
+        bfs.start(graph, start, end);
+
+        String finalPath = "";
+        while(bfs.hasNextStep()){
+            TraversalStep step = bfs.nextStep();
+            if(step.getPath() != null){
+                finalPath = step.getPath().reversed().toString();
+            }
+        }
+        //There now is a path between B and C therefore for correct BFS implementation the path would be A -> B -> C
+        assertEquals("[A, B, C]", finalPath);
+    }
+
+    /**
+     * Test to check all nodes get visited when explore nodes is checked
+     * For the file attached the nodes are A B C D and the graph is undirected. All nodes are reachable.
+     */
+    @Test
+    @Order(20)
+    void testBFSTraversalExploreAll() {
+        IGraph graph = createTestGraph("dev/GraphFilesForTesting/ExploreAllNodesTest.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
 
@@ -92,11 +137,17 @@ public class BFSTest {
         bfs.start(graph, start, end);
 
         while(bfs.hasNextStep()){
-            TraversalStep step = bfs.nextStep();
-            System.out.println(step.getMessage());
+            bfs.nextStep();
         }
-        assertTrue(end.isVisited());
+        //Assume all nodes have been visited
+        boolean allVisited = true;
+        //Go through all the nodes in the graph if any left unvisited mark allVisited as false
+        for(INode node: graph.getNodes()){
+            if(!node.isVisited()){
+                allVisited = false;
+            }
+        }
+        assertTrue(allVisited);
     }
-
 
 }
