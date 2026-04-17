@@ -292,7 +292,7 @@ public class GraphTextLoaderTest {
         else{
             errorMessage = "No error loading graph.";
         }
-        assertEquals("Invalid file, wrong format of indication whether pathfinding or exploring all nodes selected.", errorMessage);
+        assertEquals("Invalid file format of indication whether pathfinding or exploring all nodes selected.", errorMessage);
     }
 
     /**

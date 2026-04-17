@@ -72,7 +72,7 @@ public class GraphTextLoader {
                             graph.setExploreAll(true);
                         }
                         if(!partOfLine[0].equals("0") && !partOfLine[0].equals("1")){
-                            graph.setErrorMessage("Invalid file, wrong format of indication whether pathfinding or exploring all nodes selected.");
+                            graph.setErrorMessage("Invalid file format of indication whether pathfinding or exploring all nodes selected.");
                         }
                         traversalSelected = true;
                         break;
