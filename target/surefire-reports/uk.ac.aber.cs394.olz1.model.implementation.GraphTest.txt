@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: uk.ac.aber.cs394.olz1.model.implementation.GraphTest
--------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s - in uk.ac.aber.cs394.olz1.model.implementation.GraphTest

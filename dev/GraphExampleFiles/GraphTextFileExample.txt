@@ -16,4 +16,4 @@ C D 2
 #Start Node 
 A
 #Goal Node
-B
+A

@@ -92,7 +92,7 @@ public class BFSImplementation extends GeneralAlgorithmImplementation{
               return new TraversalStep(TypeOfStep.CHECK_EDGE, currentNode, nextNode, graph.getEdge(currentNode, nextNode), "Adding " + nextNode.getId() + " to queue.", queue.toString(),null, visitedNodes);
           }
             //This returns a new step to inform of no changes if a node has already been visited but there is another outgoing edge to it.
-            return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, nextNode, graph.getEdge(currentNode,nextNode), "Node " + nextNode + " has already been visited so no update needed.", null, null, null);
+            return new TraversalStep(TypeOfStep.NO_UPDATE, currentNode, nextNode, graph.getEdge(currentNode,nextNode), "Node " + nextNode + " has already been added to queue so no update needed.", null, null, null);
         }
         /*
         Checks if there is no more nodes in the Queue and the end node has not been checked, if so returns a failed message. Only for pathfinding.
