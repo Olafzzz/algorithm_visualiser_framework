@@ -8,10 +8,10 @@ import uk.ac.aber.cs394.olz1.model.interfaces.INode;
  */
 
 public class Edge implements IEdge {
-    INode source;
-    INode target;
-    double weight;
-    boolean weightVisualised;
+    private final INode source;
+    private final INode target;
+    private final double weight;
+    private boolean weightVisualised;
 
     /**
      * Constructor for the edge class

@@ -24,11 +24,11 @@ import java.util.Map;
  * the node and the same goes for edges and lines.
  */
 public class GraphRenderer {
-    List<INode> nodes;
-    List<IEdge> edges;
-    Map<IEdge, Line> edgeLines = new HashMap<>();
-    Map<INode, Circle> nodeCircles = new HashMap<>();
-    ArrayList<Text> listOfWeights = new ArrayList<>();
+    private List<INode> nodes;
+    private List<IEdge> edges;
+    private Map<IEdge, Line> edgeLines = new HashMap<>();
+    private Map<INode, Circle> nodeCircles = new HashMap<>();
+    private List<Text> listOfWeights = new ArrayList<>();
 
 
     /**

@@ -6,12 +6,12 @@ import uk.ac.aber.cs394.olz1.model.interfaces.INode;
  * Class that implements the INode interface
  */
 public class Node implements INode {
-    String id;
-    double x;
-    double y;
-    double distance;
-    boolean visited;
-    INode parent;
+    private final String id;
+    private final double x;
+    private final double y;
+    private double distance;
+    private boolean visited;
+    private INode parent;
 
     /**
      * Constructor for the node class

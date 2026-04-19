@@ -12,14 +12,14 @@ import java.util.ArrayList;
  * that is going to be visualised underneath the graph.
  */
 public class TraversalStep {
-    public final TypeOfStep type;
-    public final INode current;
-    public final INode target;
-    public final IEdge edge;
-    public final String message;
-    public final String dataStructure;
-    public final ArrayList<INode> path;
-    public final ArrayList<INode> visitedNodes;
+    private final TypeOfStep type;
+    private final INode current;
+    private final INode target;
+    private final IEdge edge;
+    private final String message;
+    private final String dataStructure;
+    private final ArrayList<INode> path;
+    private final ArrayList<INode> visitedNodes;
 
 
     /**

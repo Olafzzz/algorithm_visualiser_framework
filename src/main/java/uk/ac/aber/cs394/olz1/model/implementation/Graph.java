@@ -14,17 +14,17 @@ public class Graph implements IGraph {
     /**
      * Hashmap of nodes (key value) and edges (corresponding edges to a node will be the value for that node)
      */
-    Map<INode, List<IEdge>> adjacencyListGraph = new HashMap<>();
+    private final Map<INode, List<IEdge>> adjacencyListGraph = new HashMap<>();
 
-    INode startNode;
+    private INode startNode;
 
-    INode endNode;
+    private INode endNode;
 
-    String errorMessage = null;
+    private String errorMessage = null;
 
-    boolean directed = false;
+    private boolean directed = false;
 
-    boolean exploreAll = false;
+    private boolean exploreAll = false;
     /**
      * Adds a node to the hashmap if the node doesn't exist already
      * The ArrayList is a space where all the edges will be stored for that node
