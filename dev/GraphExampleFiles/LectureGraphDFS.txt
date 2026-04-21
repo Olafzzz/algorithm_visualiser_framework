@@ -1,0 +1,21 @@
+#Directed(Y/N)
+N
+#Pathfinding or Explore all nodes (0/1)
+1
+#Nodes(Node, X co-ordinate, Y co-ordinate)
+A 75 75
+B 25 150
+C 75 225
+D 150 150
+E 250 150
+#Edges(Outgoing Node, Target Node, Weight)
+A B 1
+C A 1
+B C 1
+D A 1
+C D 1
+E A 1
+C E 1
+#Start Node
+A
+#Goal Node
