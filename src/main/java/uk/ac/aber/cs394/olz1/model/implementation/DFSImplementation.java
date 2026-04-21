@@ -33,7 +33,7 @@ public class DFSImplementation extends GeneralAlgorithmImplementation{
         visitedNodes = new ArrayList<>();
         graph.reset();
         stack = new Stack<>();
-        stack.add(startNode);
+        stack.push(startNode);
         startNode.setVisited(true);
         neighbouringNodes = null;
         hasStarted = false;
