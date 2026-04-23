@@ -11,6 +11,7 @@
       <HBox layoutX="12.0" layoutY="6.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="712.0" spacing="10.0" styleClass="boxes" stylesheets="@../css/MainScreenCSS.css">
          <children>
             <ChoiceBox fx:id="algorithmSelectButton" prefWidth="150.0" styleClass="button" />
+            <ChoiceBox fx:id="algorithmModeButton" prefHeight="26.0" prefWidth="132.0" styleClass="button" stylesheets="@../css/MainScreenCSS.css" />
             <Button fx:id="startButton" mnemonicParsing="false" onAction="#startVisualiser" text="Start" />
             <Button fx:id="nextStepButton" mnemonicParsing="false" onAction="#nextStep" text="Next Step" />
             <Button fx:id="loadGraphButton" mnemonicParsing="false" onAction="#loadGraph" text="Load Graph" />

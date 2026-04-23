@@ -43,8 +43,12 @@ public class ScreenController {
     private Button startButton;
     @FXML
     private Button nextStepButton;
+    @FXML
+    private ChoiceBox<String> algorithmModeButton;
 
     private final ObservableList<String> algorithmSelectList = FXCollections.observableArrayList("BFS","DFS","Dijkstra"); //List of all algorithms a user can select
+
+    private final ObservableList<String> algorithmModeList = FXCollections.observableArrayList("Pathfinding","Explore All"); //List of all algorithms a user can select
 
     private IGraph graph = new Graph();
 
@@ -57,6 +61,8 @@ public class ScreenController {
     private final DijkstraImplementation dijkstra = new DijkstraImplementation();
 
     private boolean hasGraphLoaded = false;
+
+    private boolean isModeSelected = false;
 
     private INode previousNode;
 
@@ -93,6 +99,9 @@ public class ScreenController {
         algorithmSelectButton.setValue("Select Algorithm");
         algorithmSelectButton.setItems(algorithmSelectList);
         nextStepButton.setDisable(true);
+
+        algorithmModeButton.setValue("Select Traversal Mode");
+        algorithmModeButton.setItems(algorithmModeList);
 
         finishedPathLabel.setText("Finished Path:");
         finishedPathLabel.setX(5);
@@ -188,9 +197,25 @@ public class ScreenController {
         previousEdge = null;
         previousNode = null;
 
+
+        if(algorithmModeButton.getValue().equals("Select Traversal Mode")){
+            isModeSelected = false;
+        }
+        else if(algorithmModeButton.getValue().equals("Pathfinding")){
+            graph.setExploreAll(false);
+            isModeSelected = true;
+        }
+        else if(algorithmModeButton.getValue().equals("Explore All")){
+            graph.setExploreAll(true);
+            isModeSelected = true;
+        }
+
         //If the graph has not been loaded display error message
         if(!hasGraphLoaded){
             errorMessage.setText("Please load an appropriate graph file!");
+        }
+        else if(!isModeSelected){
+            errorMessage.setText("Please select traversal mode!");
         }
         else{
             //Reset error message in case it has been previously set.
@@ -213,6 +238,7 @@ public class ScreenController {
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
+                    algorithmModeButton.setDisable(true);
                     nextStepButton.setDisable(false);
                     break;
                 //For DFS use a stack data structure visualiser, start dfs on the graph and unmark any nodes just in case.
@@ -231,6 +257,7 @@ public class ScreenController {
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
+                    algorithmModeButton.setDisable(true);
                     nextStepButton.setDisable(false);
                     break;
                 //For Dijkstra use a Priority Queue data structure visualiser, start Dijkstra on the graph and unmark any nodes just in case.
@@ -249,6 +276,7 @@ public class ScreenController {
                     loadGraphButton.setDisable(true);
                     startButton.setDisable(true);
                     algorithmSelectButton.setDisable(true);
+                    algorithmModeButton.setDisable(true);
                     nextStepButton.setDisable(false);
                     break;
                 //If the user tries to start without selecting the algorithm throw an error message telling them to
@@ -410,6 +438,7 @@ public class ScreenController {
                 loadGraphButton.setDisable(false);
                 startButton.setDisable(false);
                 algorithmSelectButton.setDisable(false);
+                algorithmModeButton.setDisable(false);
                 nextStepButton.setDisable(true);
 
                 dataStructure.setText(step.getDataStructure());

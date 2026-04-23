@@ -26,11 +26,6 @@ All steps have a heading starting with a hashtag ("#") followed by what is expec
 Example: <br>
 #Directed(Y/N) <br>
 Y <br>
-The #Pathfinding or Explore all nodes (0/1) is used to indicate which mode of traversal is to be used <br>
-Note: EndNode is only required for Pathfinding <br>
-So for Pathfinding for example the file would look like: <br>
-#Pathfinding or Explore all nodes (0/1) <br>
-0 <br>
 When creating nodes or edges make sure to leave spaces between each field.<br>
 #Nodes(Node, X co-ordinate, Y co-ordinate) <br>
 A 100 120 <br>
@@ -41,8 +36,6 @@ Below is a full structure of how the graph file should look as well as there are
 ### Example: 
 #Directed(Y/N)<br>
 N<br>
-#Pathfinding or Explore all nodes (0/1)<br>
-0<br>
 #Nodes(Node, X co-ordinate, Y co-ordinate)<br>
 A 100 100<br>
 B 200 100<br>

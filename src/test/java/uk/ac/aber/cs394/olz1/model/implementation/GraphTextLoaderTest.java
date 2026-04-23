@@ -143,12 +143,12 @@ public class GraphTextLoaderTest {
     }
 
     /**
-     * Test for loading a graph file with no end node but explore all selected. Expected no error.
+     * Test for loading a graph file with a completely wrong format.
      */
     @Test
     @Order(35)
-    void loadNoEndNodeFileExploreAll(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/NoEndNodeFileExploreAll.txt");
+    void loadInvalidFile(){
+        IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidFileFormat.txt");
         String errorMessage;
         if(graph.getErrorMessage() != null){
             errorMessage = graph.getErrorMessage();
@@ -156,7 +156,7 @@ public class GraphTextLoaderTest {
         else{
             errorMessage = "No error loading graph.";
         }
-        assertEquals("No error loading graph.", errorMessage);
+        assertEquals("Invalid file format provided.", errorMessage);
     }
 
     /**
@@ -194,27 +194,10 @@ public class GraphTextLoaderTest {
     }
 
     /**
-     * Test for loading a graph file with no indication if the graph is set to pathfinding or explore all.
-     */
-    @Test
-    @Order(50)
-    void loadNoIndicationOfExploringMode(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/NoIndicationOfExploringMode.txt");
-        String errorMessage;
-        if(graph.getErrorMessage() != null){
-            errorMessage = graph.getErrorMessage();
-        }
-        else{
-            errorMessage = "No error loading graph.";
-        }
-        assertEquals("Missing line: No traversal mode selected.", errorMessage);
-    }
-
-    /**
      * Test for loading a graph file with no start node.
      */
     @Test
-    @Order(55)
+    @Order(50)
     void loadNoStartNode(){
         IGraph graph= createTestGraph("dev/GraphFilesForTesting/NoStartNodeFile.txt");
         String errorMessage;
@@ -231,7 +214,7 @@ public class GraphTextLoaderTest {
      * Test for loading a graph file with a start node that has not been added to the graph previously.
      */
     @Test
-    @Order(60)
+    @Order(55)
     void loadInvalidStartNode(){
         IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidStartNode.txt");
         String errorMessage;
@@ -248,7 +231,7 @@ public class GraphTextLoaderTest {
      * Test for loading a graph file with an end node that has not been added to the graph previously.
      */
     @Test
-    @Order(65)
+    @Order(60)
     void loadInvalidEndNode(){
         IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidEndNode.txt");
         String errorMessage;
@@ -265,7 +248,7 @@ public class GraphTextLoaderTest {
      * Test for loading a graph file with a wrong formatted indication of whether the graph is directed or not.
      */
     @Test
-    @Order(70)
+    @Order(65)
     void loadInvalidDirectionIndication(){
         IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidDirectionIndication.txt");
         String errorMessage;
@@ -278,38 +261,6 @@ public class GraphTextLoaderTest {
         assertEquals("Invalid file format provided, no indication whether the graph is directed or not.", errorMessage);
     }
 
-    /**
-     * Test for loading a graph file with a wrong formatted indication of whether the graph is set to pathfinding or exploreAll.
-     */
-    @Test
-    @Order(75)
-    void loadInvalidPathfindingIndication(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidPathfindingIndication.txt");
-        String errorMessage;
-        if(graph.getErrorMessage() != null){
-            errorMessage = graph.getErrorMessage();
-        }
-        else{
-            errorMessage = "No error loading graph.";
-        }
-        assertEquals("Invalid file format of indication whether pathfinding or exploring all nodes selected.", errorMessage);
-    }
 
-    /**
-     * Test for loading a graph file with a completely wrong format.
-     */
-    @Test
-    @Order(80)
-    void loadInvalidFile(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidFileFormat.txt");
-        String errorMessage;
-        if(graph.getErrorMessage() != null){
-            errorMessage = graph.getErrorMessage();
-        }
-        else{
-            errorMessage = "No error loading graph.";
-        }
-        assertEquals("Invalid file format provided.", errorMessage);
-    }
 
 }

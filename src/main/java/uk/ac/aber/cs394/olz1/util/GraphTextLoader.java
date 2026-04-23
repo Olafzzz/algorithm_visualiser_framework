@@ -13,7 +13,6 @@ import java.io.*;
  * Class used to create a graph from a text file with a specific format provided
  */
 public class GraphTextLoader {
-    private boolean traversalSelected = false;
     private boolean directedSelected = false;
 
     /**
@@ -66,18 +65,8 @@ public class GraphTextLoader {
                         }
                         directedSelected = true;
                         break;
-
-                    case 2:
-                        if(partOfLine[0].equals("1")){
-                            graph.setExploreAll(true);
-                        }
-                        if(!partOfLine[0].equals("0") && !partOfLine[0].equals("1")){
-                            graph.setErrorMessage("Invalid file format of indication whether pathfinding or exploring all nodes selected.");
-                        }
-                        traversalSelected = true;
-                        break;
                     //Adding nodes to the graph
-                    case 3:
+                    case 2:
                         if(partOfLine.length == 3){
                             String id = partOfLine[0];
                             double x = Double.parseDouble(partOfLine[1]);
@@ -91,7 +80,7 @@ public class GraphTextLoader {
                         break;
 
                     //Adding edges to the graph
-                    case 4:
+                    case 3:
                         if(graph.getNodes().isEmpty() && graph.getErrorMessage()==null ){
                             graph.setErrorMessage("Missing line(s): No nodes provided.");
                         }
@@ -123,7 +112,7 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the start node
-                    case 5:
+                    case 4:
                         if(graph.getEdges().isEmpty() && graph.getErrorMessage()==null ){
                             graph.setErrorMessage("Missing line(s): No edges provided.");
                         }
@@ -136,7 +125,7 @@ public class GraphTextLoader {
                         break;
 
                     //Setting the end node
-                    case 6:
+                    case 5:
                         if(!graph.exploreAllCheck()){
                             if(graph.getNodeById(partOfLine[0]) != null){
                                 graph.setEndNode(graph.getNodeById(partOfLine[0]));
@@ -156,9 +145,6 @@ public class GraphTextLoader {
         //These checks should catch missing lines
         if(!directedSelected && graph.getErrorMessage()==null){
             graph.setErrorMessage("Missing line: No indication of whether the graph is directed or not.");
-        }
-        if(!traversalSelected && graph.getErrorMessage()==null ){
-            graph.setErrorMessage("Missing line: No traversal mode selected.");
         }
         if(graph.getStartNode() == null && graph.getErrorMessage()==null){
             graph.setErrorMessage("Missing line: No indication of start node.");
