@@ -44,11 +44,11 @@ public class ScreenController {
     @FXML
     private Button nextStepButton;
     @FXML
-    private ChoiceBox<String> algorithmModeButton;
+    private ChoiceBox<String> algorithmModeButton;  //Choice box containing mode choices
 
     private final ObservableList<String> algorithmSelectList = FXCollections.observableArrayList("BFS","DFS","Dijkstra"); //List of all algorithms a user can select
 
-    private final ObservableList<String> algorithmModeList = FXCollections.observableArrayList("Pathfinding","Explore All"); //List of all algorithms a user can select
+    private final ObservableList<String> algorithmModeList = FXCollections.observableArrayList("Pathfinding","Explore All"); //List of mode for algorithms a user can select
 
     private IGraph graph = new Graph();
 
@@ -91,7 +91,7 @@ public class ScreenController {
     private final ArrayList<IEdge> markedEdges = new ArrayList<>();
 
     /**
-     * initialize method sets the algorithm drop down menu, disables next step on start up, adds all necessary text
+     * initialise method sets the algorithm drop down menu, disables next step on start up, adds all necessary text
      * to the scene as well as sets its font size and style.
      */
     @FXML
@@ -197,13 +197,14 @@ public class ScreenController {
         previousEdge = null;
         previousNode = null;
 
-
+        //Check what algorithm mode has been selected and update graph value
         if(algorithmModeButton.getValue().equals("Select Traversal Mode")){
             isModeSelected = false;
         }
         else if(algorithmModeButton.getValue().equals("Pathfinding")){
             graph.setExploreAll(false);
             isModeSelected = true;
+
         }
         else if(algorithmModeButton.getValue().equals("Explore All")){
             graph.setExploreAll(true);
@@ -216,6 +217,11 @@ public class ScreenController {
         }
         else if(!isModeSelected){
             errorMessage.setText("Please select traversal mode!");
+        }
+        else if(algorithmModeButton.getValue().equals("Pathfinding") && graph.getEndNode() == null){
+            errorMessage.setText("");
+            stepMessage.setText("");
+            errorMessage.setText("Please provide a graph with an end goal for pathfinding.");
         }
         else{
             //Reset error message in case it has been previously set.
@@ -434,7 +440,7 @@ public class ScreenController {
                     previousNode = step.getCurrent();
                 }
 
-
+                //Reset all buttons to original state
                 loadGraphButton.setDisable(false);
                 startButton.setDisable(false);
                 algorithmSelectButton.setDisable(false);

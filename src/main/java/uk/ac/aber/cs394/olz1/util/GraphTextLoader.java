@@ -149,11 +149,6 @@ public class GraphTextLoader {
         if(graph.getStartNode() == null && graph.getErrorMessage()==null){
             graph.setErrorMessage("Missing line: No indication of start node.");
         }
-        if(!graph.exploreAllCheck() && graph.getErrorMessage()==null){
-            if(graph.getEndNode() == null){
-                graph.setErrorMessage("Missing line: No end node provided for pathfinding.");
-            }
-        }
         //Returns the graph
         return graph;
     }

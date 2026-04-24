@@ -160,12 +160,12 @@ public class GraphTextLoaderTest {
     }
 
     /**
-     * Test for loading a graph file with no end node but explore all selected.
+     * Test for loading a graph file with a wrong formatted indication of whether the graph is directed or not.
      */
     @Test
     @Order(40)
-    void loadNoEndNodeFilePathfinding(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/NoEndNodeFilePathfinding.txt");
+    void loadInvalidDirectionIndication(){
+        IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidDirectionIndication.txt");
         String errorMessage;
         if(graph.getErrorMessage() != null){
             errorMessage = graph.getErrorMessage();
@@ -173,7 +173,7 @@ public class GraphTextLoaderTest {
         else{
             errorMessage = "No error loading graph.";
         }
-        assertEquals("Missing line: No end node provided for pathfinding.", errorMessage);
+        assertEquals("Invalid file format provided, no indication whether the graph is directed or not.", errorMessage);
     }
 
     /**
@@ -244,22 +244,7 @@ public class GraphTextLoaderTest {
         assertEquals("Invalid end node provided.", errorMessage);
     }
 
-    /**
-     * Test for loading a graph file with a wrong formatted indication of whether the graph is directed or not.
-     */
-    @Test
-    @Order(65)
-    void loadInvalidDirectionIndication(){
-        IGraph graph= createTestGraph("dev/GraphFilesForTesting/InvalidDirectionIndication.txt");
-        String errorMessage;
-        if(graph.getErrorMessage() != null){
-            errorMessage = graph.getErrorMessage();
-        }
-        else{
-            errorMessage = "No error loading graph.";
-        }
-        assertEquals("Invalid file format provided, no indication whether the graph is directed or not.", errorMessage);
-    }
+
 
 
 
