@@ -133,4 +133,60 @@ public class GraphTest {
         assertFalse(node1.isVisited());
     }
 
+    /**
+     * Test to check getters and setters for start node
+     */
+    @Test
+    @Order(25)
+    void testStartNode(){
+        INode node1 = new Node("A",1,1);
+        IGraph graph = new Graph();
+        graph.setStartNode(node1);
+        assertEquals(node1, graph.getStartNode());
+    }
+
+    /**
+     * Test to check getters and setters for end node
+     */
+    @Test
+    @Order(30)
+    void testEndNode(){
+        INode node1 = new Node("A",1,1);
+        IGraph graph = new Graph();
+        graph.setEndNode(node1);
+        assertEquals(node1, graph.getEndNode());
+    }
+
+    /**
+     * Test to check getters and setters for an error message
+     */
+    @Test
+    @Order(35)
+    void testErrorMessage(){
+        IGraph graph = new Graph();
+        graph.setErrorMessage("Error");
+        assertEquals("Error", graph.getErrorMessage());
+    }
+
+    /**
+     * Test to check getters and setters for directed indication
+     */
+    @Test
+    @Order(40)
+    void testDirected(){
+        IGraph graph = new Graph();
+        graph.setDirected(true);
+        assertTrue(graph.isDirected());
+    }
+
+    /**
+     * Test to check getters and setters for the exploreAll check
+     */
+    @Test
+    @Order(45)
+    void testExploreAll(){
+        IGraph graph = new Graph();
+        graph.setExploreAll(true);
+        assertTrue(graph.exploreAllCheck());
+    }
 }

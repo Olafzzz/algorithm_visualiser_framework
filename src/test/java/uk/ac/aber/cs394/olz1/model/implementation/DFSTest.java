@@ -54,7 +54,7 @@ public class DFSTest {
      */
     @Test
     @Order(5)
-    void testDFSTraversalShortestDirected(){
+    void testDFSTraversalDirected(){
         //Get the test graph and initialise the start and end node to null
         IGraph graph = createTestGraph("dev/GraphFilesForTesting/BFS_DFS_Shortest_Path_Directed.txt");
         INode start = graph.getStartNode();
@@ -104,7 +104,7 @@ public class DFSTest {
      */
     @Test
     @Order(15)
-    void testDFSTraversalShortestUndirected(){
+    void testDFSTraversalUndirected(){
         IGraph graph = createTestGraph("dev/GraphFilesForTesting/BFS_DFS_Shortest_Path_Undirected.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
@@ -135,7 +135,7 @@ public class DFSTest {
         IGraph graph = createTestGraph("dev/GraphFilesForTesting/ExploreAllNodesTest.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
-
+        graph.setExploreAll(true);
         //Initialise the dfs
         DFSImplementation dfs = new DFSImplementation();
         dfs.start(graph, start, end);

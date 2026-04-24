@@ -8,7 +8,7 @@ import org.junit.jupiter.api.TestMethodOrder;
 import uk.ac.aber.cs394.olz1.model.interfaces.IEdge;
 import uk.ac.aber.cs394.olz1.model.interfaces.INode;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Used for testing methods for the edge class
@@ -25,6 +25,7 @@ public class EdgeTest {
         INode node1 = new Node("A",1,1);
         INode node2 = new Node("B",2,2);
         IEdge edge = new Edge(node1,node2,5);
+        assertNotNull(edge);
     }
 
     /**
@@ -62,4 +63,19 @@ public class EdgeTest {
         IEdge edge = new Edge(node1,node2,5);
         assertEquals(5,edge.getWeight());
     }
+
+    /**
+     * Tests to check if weight visualised boolean works
+     */
+    @Test
+    @Order(20)
+    void testWeightVisualised(){
+        INode node1 = new Node("A",1,1);
+        INode node2 = new Node("B",2,2);
+        IEdge edge = new Edge(node1,node2,5);
+        edge.setWeightVisualised(true);
+        assertTrue(edge.isWeightVisualised());
+    }
+
+
 }

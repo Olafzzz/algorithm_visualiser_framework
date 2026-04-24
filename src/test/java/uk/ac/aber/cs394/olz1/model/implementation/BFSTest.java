@@ -132,6 +132,7 @@ public class BFSTest {
         IGraph graph = createTestGraph("dev/GraphFilesForTesting/ExploreAllNodesTest.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
+        graph.setExploreAll(true);
 
         BFSImplementation bfs = new BFSImplementation();
         bfs.start(graph, start, end);

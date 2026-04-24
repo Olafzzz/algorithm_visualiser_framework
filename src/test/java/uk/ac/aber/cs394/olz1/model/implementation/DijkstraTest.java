@@ -160,7 +160,7 @@ public class DijkstraTest {
         IGraph graph = createTestGraph("dev/GraphFilesForTesting/ExploreAllNodesTest.txt");
         INode start = graph.getStartNode();
         INode end = graph.getEndNode();
-
+        graph.setExploreAll(true);
         //Initialise Dijkstra
         DijkstraImplementation dijkstra = new DijkstraImplementation();
         dijkstra.start(graph, start, end);

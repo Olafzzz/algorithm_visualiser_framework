@@ -67,4 +67,28 @@ public class NodeTest {
         assertTrue(node1.isVisited());
     }
 
+    /**
+     * Test to check if the correct parent is updated to the most recent set
+     */
+    @Test
+    @Order(25)
+    void testSetParent(){
+        INode child = new Node("A",0,2);
+        INode oldParent = new Node("B",0,2);
+        INode newParent = new Node("C",0,2);
+        child.setParent(oldParent);
+        child.setParent(newParent);
+        assertEquals("C", child.getParent().getId());
+    }
+
+    /**
+     * Test to check if setting and getting the node's distance works
+     */
+    @Test
+    @Order(30)
+    void testSetDistance(){
+        INode node = new Node("A",0,2);
+        node.setDistance(10);
+        assertEquals(10,node.getDistance());
+    }
 }
