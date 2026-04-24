@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="pRtFSP505BhTVViS7sF2">
+    <mxGraphModel dx="2023" dy="761" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="33000" pageHeight="46801" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="OPvteDobpApx42ITv3rB-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="User" vertex="1">
+          <mxGeometry height="150" width="80" x="1350" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Be able to visualise different graph traversing algorithms step by step." vertex="1">
+          <mxGeometry height="100" width="140" x="1400" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Can provide own graphs that can be used for the visualisation." vertex="1">
+          <mxGeometry height="100" width="140" x="1655" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Be able to select the type of traversal for the algorithm." vertex="1">
+          <mxGeometry height="100" width="150" x="1645" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Be able to visualise how the data structures of each algorithm work." vertex="1">
+          <mxGeometry height="100" width="140" x="1400" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Understand how the algorithms work through messages at the bottom of the screen." vertex="1">
+          <mxGeometry height="100" width="140" x="1540" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="See both how the algorithms operate on both directed and undirected graphs." vertex="1">
+          <mxGeometry height="100" width="140" x="1655" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Be able to find paths between nodes on the graph by using the algorithms to traverse the graph" vertex="1">
+          <mxGeometry height="100" width="150" x="1645" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Be able to explore the graph fully using the different algorithms." vertex="1">
+          <mxGeometry height="100" width="140" x="1540" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-12" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="OPvteDobpApx42ITv3rB-5" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1460" y="470" as="sourcePoint" />
+            <mxPoint x="1680" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-13" edge="1" parent="1" source="OPvteDobpApx42ITv3rB-4" style="endArrow=none;html=1;rounded=0;exitX=0.357;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1480" y="300" as="sourcePoint" />
+            <mxPoint x="1420" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-14" edge="1" parent="1" source="OPvteDobpApx42ITv3rB-11" style="endArrow=none;html=1;rounded=0;exitX=0.259;exitY=0.962;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1580" y="210" as="sourcePoint" />
+            <mxPoint x="1460" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-15" edge="1" parent="1" source="OPvteDobpApx42ITv3rB-10" style="endArrow=none;html=1;rounded=0;exitX=0.016;exitY=0.659;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1630" y="300" as="sourcePoint" />
+            <mxPoint x="1470" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-16" edge="1" parent="1" source="OPvteDobpApx42ITv3rB-9" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1640" y="350" as="sourcePoint" />
+            <mxPoint x="1480" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-17" edge="1" parent="1" source="OPvteDobpApx42ITv3rB-6" style="endArrow=none;html=1;rounded=0;exitX=0.002;exitY=0.366;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1830" y="290" as="sourcePoint" />
+            <mxPoint x="1470" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-18" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" target="OPvteDobpApx42ITv3rB-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1440" y="520" as="sourcePoint" />
+            <mxPoint x="1810" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OPvteDobpApx42ITv3rB-19" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0.314;entryY=0.004;entryDx=0;entryDy=0;entryPerimeter=0;" target="OPvteDobpApx42ITv3rB-7" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1400" y="550" as="sourcePoint" />
+            <mxPoint x="1570" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
