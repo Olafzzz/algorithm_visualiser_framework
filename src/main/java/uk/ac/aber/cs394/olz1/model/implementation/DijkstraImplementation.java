@@ -33,7 +33,6 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
         visitedNodes = new ArrayList<>();
         graph.reset();
         priorityQueue = new PriorityQueue<>(Comparator.comparingDouble(INode::getDistance));
-        priorityQueue.add(startNode);
         neighbouringNodes = null;
         hasStarted = false;
         hasFinished = false;
@@ -45,6 +44,7 @@ public class DijkstraImplementation extends GeneralAlgorithmImplementation{
             }
         }
         startNode.setDistance(0);
+        priorityQueue.add(startNode);
     }
 
     /**
