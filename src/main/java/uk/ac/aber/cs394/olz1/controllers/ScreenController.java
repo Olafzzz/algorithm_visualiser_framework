@@ -322,7 +322,12 @@ public class ScreenController {
             //Start gets current node and returns the start message, sets the previous node to the current node.
             case TypeOfStep.START:
                 graphRenderer.markCurrentNode(step.getCurrent());
-                stepMessage.setText(step.getMessage());
+                if(!graph.exploreAllCheck()){
+                    stepMessage.setText(step.getMessage());
+                }
+                else{
+                    stepMessage.setText("Exploring all nodes: Starting at node " + step.getCurrent().getId());
+                }
                 visitedNodes.setText(step.getVisitedNodes().toString());
                 previousNode = step.getCurrent();
                 break;
