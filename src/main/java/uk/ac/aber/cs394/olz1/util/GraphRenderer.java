@@ -147,6 +147,7 @@ public class GraphRenderer {
     public void addWeights(Pane graphPane, IGraph graph){
         edges = new ArrayList<>(graph.getEdges());
         for(IEdge edge: edges){
+            //Get the edge points for each edge and set the weight visualisation near the outgoing node.
             ArrayList<Double> edgePoints;
             edgePoints = getEdgePoints(edge);
             Text weight = new Text();
@@ -155,6 +156,7 @@ public class GraphRenderer {
                     weight.setText(String.valueOf(edge.getWeight()));
                     weight.setX(edgePoints.get(0));
                     weight.setY(edgePoints.get(1));
+                    //If the graph is not directed make sure to only visualise the weight once for the edge.
                     if(graph.getEdge(edge.getTarget(),edge.getSource()) != null){
                         graph.getEdge(edge.getTarget(),edge.getSource()).setWeightVisualised(true);
                     }
@@ -166,6 +168,7 @@ public class GraphRenderer {
                 weight.setX(edgePoints.get(0));
                 weight.setY(edgePoints.get(1));
             }
+            //Add the weights to the list of weights (needed for looping over when removing weights from the graph)
             listOfWeights.add(weight);
             weight.setFill(Color.PURPLE);
             weight.setFont(Font.font("Verdana", FontWeight.EXTRA_BOLD, 10));
@@ -178,6 +181,7 @@ public class GraphRenderer {
      * @param graphPane the pane where the graph is found.
      */
     public void removeWeight(Pane graphPane){
+        //Goes through all visualised weights and removes them
         for(Text weight : listOfWeights){
             graphPane.getChildren().remove(weight);
         }
@@ -190,6 +194,7 @@ public class GraphRenderer {
      * @return edgePoints which is an arraylist of the points in the order of (x1, y1, x2, y2)
      */
     public ArrayList<Double> getEdgePoints(IEdge edge){
+        //Creates a new arraylist to hold the edge points
         ArrayList<Double> edgePoints = new ArrayList<>();
         double x1 = edge.getSource().getX();
         double y1 = edge.getSource().getY();
@@ -211,6 +216,7 @@ public class GraphRenderer {
         edgePoints.add(edgePointY1);
         edgePoints.add(edgePointX2);
         edgePoints.add(edgePointY2);
+        //returns the list of edge points
         return edgePoints;
     }
 }

@@ -96,6 +96,7 @@ public class ScreenController {
      */
     @FXML
     public void initialize(){
+        //Set values for the choice box buttons
         algorithmSelectButton.setValue("Select Algorithm");
         algorithmSelectButton.setItems(algorithmSelectList);
         nextStepButton.setDisable(true);
@@ -103,6 +104,7 @@ public class ScreenController {
         algorithmModeButton.setValue("Select Traversal Mode");
         algorithmModeButton.setItems(algorithmModeList);
 
+        //Edit and Add labels and text to the scene
         finishedPathLabel.setText("Finished Path:");
         finishedPathLabel.setX(5);
         finishedPathLabel.setY(20);
@@ -197,7 +199,7 @@ public class ScreenController {
         previousEdge = null;
         previousNode = null;
 
-        //Check what algorithm mode has been selected and update graph value
+        //Check what traversal mode has been selected and update graph value
         if(algorithmModeButton.getValue().equals("Select Traversal Mode")){
             isModeSelected = false;
         }
@@ -230,7 +232,7 @@ public class ScreenController {
             switch(algorithmSelectButton.getValue()){
                 //For BFS use a queue data structure visualiser, start bfs on the graph and unmark any nodes just in case.
                 //Disable every button except next step and quit during the traversal.
-                //removeWeights displays the weights of the edges as bfs and dfs won't use them.
+                //removeWeights removes the display of the weights of the edges as bfs and dfs won't use them.
                 case "BFS":
                     selectedAlgorithm = "BFS";
                     typeOfStructure.setText("Queue:");
@@ -345,6 +347,7 @@ public class ScreenController {
                 if(highlightedNode != null){
                     graphRenderer.unMarkNode(highlightedNode);
                 }
+                //Marks the edge both directions if the graph is undirected.
                 graphRenderer.markCurrentEdge(step.getEdge());
                 if(!graph.isDirected() && (graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()) != null)){
                     graphRenderer.markCurrentEdge(graph.getEdge(step.getEdge().getTarget(),step.getEdge().getSource()));
@@ -428,7 +431,7 @@ public class ScreenController {
                 stepMessage.setText(step.getMessage());
                 break;
             //Finish step unmarks all previous nodes and edges, highlights current node, enables all buttons.
-            //If the final node has been reached highlight the path from start to finish.
+            //If the final node has been reached or all connected nodes have been explored highlight the path from start to finish.
             case TypeOfStep.FINISH:
                 graphRenderer.unMarkNode(previousNode);
                 if(previousEdge != null){
@@ -480,13 +483,17 @@ public class ScreenController {
      * @param childParentNodes is the arraylist that represent the final path in order of end node to start node.
      */
     public void finalPathRepresentation(ArrayList<INode> childParentNodes){
+        //Reverse the order of the path from finish to end only for the "Finished Path" section
         finishedPath.setText(childParentNodes.reversed().toString());
         for(int i = 0; i < childParentNodes.size(); i++){
+            //End node is already marked so we only add it to marked nodes.
             markedNodes.add(childParentNodes.get(i));
             if(i!=0){
                 graphRenderer.markCurrentNode(childParentNodes.get(i));
             }
+            //Check if the current node is not the start node as the start node won't have an edge leading to it.
             if(childParentNodes.get(i) != graph.getStartNode()){
+                //Get the edge and mark it then check if it has a reverse edge for undirected graphs which then is also marked
                 IEdge currentEdge = graph.getEdge(childParentNodes.get(i+1), childParentNodes.get(i));
                 graphRenderer.markCurrentEdge(currentEdge);
                 markedEdges.add(currentEdge);
@@ -506,12 +513,15 @@ public class ScreenController {
      */
     public void fullTraversalRepresentation(ArrayList<INode> allVisitedNodes){
         finishedPath.setText(allVisitedNodes.toString());
+        //Mark every single visited node.
         for(INode node: allVisitedNodes){
             if(node.isVisited()){
                 graphRenderer.markCurrentNode(node);
                 markedNodes.add(node);
             }
+            //If the current node does not have a parent meaning it is not the start node.
             if(node.getParent() != null){
+                //Mark the edges and reverse edges if they exist.
                 graphRenderer.markCurrentEdge(graph.getEdge(node.getParent(),node));
                 markedEdges.add(graph.getEdge(node.getParent(),node));
                 if(graph.getEdge(node, node.getParent()) != null){

@@ -41,7 +41,7 @@ public class GraphTextLoader {
                 if(fileLine.isEmpty()){
                     continue;
                 }
-                //Regex expression that splits the line-up by whitespaces making each element a string and easy to access
+                //Regular expression that splits the line-up by whitespaces making each element a string and easy to access, adds it to a string array named partOfLine
                 String[] partOfLine = fileLine.split("\\s+");
                 //Switch case using which part of file is currently being read for the cases determining what operations take place.
                 switch(partOfFile){
@@ -67,13 +67,16 @@ public class GraphTextLoader {
                         break;
                     //Adding nodes to the graph
                     case 2:
+                        //Check if the string array contains exactly 3 parts
                         if(partOfLine.length == 3){
+                            //Convert the pieces of string into suitable types and create a node, then add it to the graph
                             String id = partOfLine[0];
                             double x = Double.parseDouble(partOfLine[1]);
                             double y = Double.parseDouble(partOfLine[2]);
                             INode node = new Node(id, x, y);
                             graph.addNode(node);
                         }
+                        //If the array is not of the correct size return an error
                         else if(graph.getErrorMessage() == null){
                             graph.setErrorMessage("Invalid Node(s): Missing Node Components");
                         }
@@ -81,31 +84,39 @@ public class GraphTextLoader {
 
                     //Adding edges to the graph
                     case 3:
+                        //Check if the graph has no nodes, if so return an error.
                         if(graph.getNodes().isEmpty() && graph.getErrorMessage()==null ){
                             graph.setErrorMessage("Missing line(s): No nodes provided.");
                         }
+                        //Check the array size matches the amount of arguments needed for edge creation
                         if(partOfLine.length == 3){
+                            //Check if the nodes the edge uses exist.
                             if(graph.getNodeById(partOfLine[0]) != null && graph.getNodeById(partOfLine[1]) != null){
+                                //Convert the string elements to the needed variables.
                                 INode outNode = graph.getNodeById(partOfLine[0]);
                                 INode targetNode = graph.getNodeById(partOfLine[1]);
                                 double edgeWeight = Double.parseDouble(partOfLine[2]);
+                                //Check if the weight is negative, if so return an error.
                                 if(edgeWeight < 0 && graph.getErrorMessage() == null){
                                     graph.setErrorMessage("Edge weights cannot be negative.");
-
                                 }
+                                //If the edge does not exist create it and add it to the graph.
                                 if(graph.getEdge(outNode, targetNode) == null){
                                     IEdge edge = new Edge(outNode, targetNode, edgeWeight);
                                     graph.addEdge(edge);
+                                    //If the graph is undirected create the reverse of the edge and add it to the graph.
                                     if(!graph.isDirected() && graph.getEdge(targetNode, outNode) == null){
                                         IEdge oppositeEdge = new Edge(targetNode, outNode, edgeWeight);
                                         graph.addEdge(oppositeEdge);
                                     }
                                 }
                             }
+                            //If the nodes don't exist set an error
                             else if(graph.getErrorMessage() == null){
                                 graph.setErrorMessage("Invalid Edge(s): Edge connects non existent node(s).");
                             }
                         }
+                        //If the array is not of the correct size set an error.
                         else if(graph.getErrorMessage() == null){
                             graph.setErrorMessage("Invalid Edge(s): Missing Edge Components");
                         }
@@ -113,12 +124,15 @@ public class GraphTextLoader {
 
                     //Setting the start node
                     case 4:
+                        //Check for no edges in file and set an error
                         if(graph.getEdges().isEmpty() && graph.getErrorMessage()==null ){
                             graph.setErrorMessage("Missing line(s): No edges provided.");
                         }
+                        //Check if node exists then set it as start node
                         if(graph.getNodeById(partOfLine[0]) != null){
                             graph.setStartNode(graph.getNodeById(partOfLine[0]));
                         }
+                        //If it does not exist set an error
                         else if(graph.getErrorMessage() == null){
                             graph.setErrorMessage("Invalid start node provided.");
                         }
@@ -126,17 +140,19 @@ public class GraphTextLoader {
 
                     //Setting the end node
                     case 5:
+                        //Check if the mode is pathfinding
                         if(!graph.exploreAllCheck()){
+                            //Check if the node exists and then set it as end node
                             if(graph.getNodeById(partOfLine[0]) != null){
                                 graph.setEndNode(graph.getNodeById(partOfLine[0]));
                             }
+                            //If the node doesn't exist set the error message.
                             else if(graph.getErrorMessage() == null){
                                 graph.setErrorMessage("Invalid end node provided.");
                             }
                             break;
                         }
                         break;
-
                 }
             }
         } catch (IOException e) {
