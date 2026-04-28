@@ -105,7 +105,6 @@ public class ScreenController {
         algorithmModeButton.setItems(algorithmModeList);
 
         //Edit and Add labels and text to the scene
-        finishedPathLabel.setText("Finished Path:");
         finishedPathLabel.setX(5);
         finishedPathLabel.setY(20);
         finishedPathLabel.setStyle("-fx-font-size: 14 arial");
@@ -235,6 +234,7 @@ public class ScreenController {
                 //removeWeights removes the display of the weights of the edges as bfs and dfs won't use them.
                 case "BFS":
                     selectedAlgorithm = "BFS";
+                    finishedPathLabel.setText("Shortest Path Found:");
                     typeOfStructure.setText("Queue:");
                     visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("BFS visualisation initialised!");
@@ -254,6 +254,7 @@ public class ScreenController {
                 //removeWeights displays the weights of the edges as bfs and dfs won't use them.
                 case "DFS" :
                     selectedAlgorithm = "DFS";
+                    finishedPathLabel.setText("A Path Found:");
                     typeOfStructure.setText("Stack:");
                     visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("DFS visualisation initialised!");
@@ -273,6 +274,7 @@ public class ScreenController {
                 //addWeights displays the weights of the edges.
                 case "Dijkstra":
                     selectedAlgorithm = "Dijkstra";
+                    finishedPathLabel.setText("Shortest Path Found:");
                     typeOfStructure.setText("Priority Queue:");
                     visitedNodesLabel.setText("Visited Nodes:");
                     stepMessage.setText("Dijkstra visualisation initialised!");
@@ -323,6 +325,9 @@ public class ScreenController {
         switch(stepType){
             //Start gets current node and returns the start message, sets the previous node to the current node.
             case TypeOfStep.START:
+                if(graph.exploreAllCheck()){
+                    finishedPath.setText("Only available for Pathfinding.");
+                }
                 graphRenderer.markCurrentNode(step.getCurrent());
                 if(!graph.exploreAllCheck()){
                     stepMessage.setText(step.getMessage());
@@ -512,7 +517,6 @@ public class ScreenController {
      * @param allVisitedNodes is an arraylist of all nodes that have been explored.
      */
     public void fullTraversalRepresentation(ArrayList<INode> allVisitedNodes){
-        finishedPath.setText(allVisitedNodes.toString());
         //Mark every single visited node.
         for(INode node: allVisitedNodes){
             if(node.isVisited()){
