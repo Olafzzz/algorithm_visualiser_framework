@@ -10,8 +10,8 @@ public interface IAlgorithm {
      * The start method ensures that before an algorithm runs it has the information about the graph, and start / end nodes
      * This will also be used to reset any parameters on start
      * @param graph is the graph the algorithm is going to traverse
-     * @param startNode
-     * @param endNode
+     * @param startNode is the starting node of the traversal
+     * @param endNode is the goal node of the traversal
      */
     void start(IGraph graph, INode startNode, INode endNode);
 
