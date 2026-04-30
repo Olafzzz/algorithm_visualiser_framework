@@ -20,3 +20,4 @@ E A 3
 #Start Node
 A
 #Goal Node
+E
