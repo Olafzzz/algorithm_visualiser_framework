@@ -15,3 +15,4 @@ C E 1
 #Start Node
 A
 #Goal Node
+E

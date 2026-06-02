@@ -7,6 +7,7 @@ uk\ac\aber\cs394\olz1\model\implementation\Node.class
 uk\ac\aber\cs394\olz1\controllers\ScreenController$1.class
 uk\ac\aber\cs394\olz1\MainApp.class
 uk\ac\aber\cs394\olz1\model\implementation\GeneralAlgorithmImplementation.class
+uk\ac\aber\cs394\olz1\Main.class
 uk\ac\aber\cs394\olz1\model\implementation\BFSImplementation.class
 uk\ac\aber\cs394\olz1\util\GraphRenderer.class
 uk\ac\aber\cs394\olz1\model\implementation\DFSImplementation.class
